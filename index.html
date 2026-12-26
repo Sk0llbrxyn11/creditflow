@@ -342,6 +342,44 @@ button.on, .p {
 .seg button.on { color: #fff; }
 #cuo[hidden] { display: none; }
 
+/* ===== Estado Vacío en Cuotas ===== */
+.empty-state {
+  background: var(--s);
+  border: 1px solid var(--l);
+  border-radius: 26px;
+  padding: 36px 24px 30px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  margin: 14px auto;
+  max-width: 460px;
+}
+.empty-ico {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 18px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  background: var(--a-soft);
+  color: var(--a);
+  box-shadow: 0 14px 28px -12px rgba(37, 80, 255, .38);
+}
+.empty-ico svg { width: 34px; height: 34px; }
+.empty-state h3 {
+  margin: 0 0 8px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  color: var(--t);
+}
+.empty-state p {
+  margin: 0 auto 22px;
+  max-width: 320px;
+  color: var(--m);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 /* ===== Tarjetas Redondeadas Metálicas ===== */
 .card {
   position: relative;
@@ -476,7 +514,7 @@ button.on, .p {
 }
 .card.is-selected { box-shadow: 0 0 0 2.5px var(--cyan), var(--card-shadow); margin-bottom: 10px; }
 
-/* ===== Tarjeta de Rueda Financiera (Ingresos vs Egresos / Top gastos) ===== */
+/* ===== Tarjeta de Rueda Financiera ===== */
 .wheel-card {
   background: var(--s);
   border: 1px solid var(--l);
@@ -485,193 +523,36 @@ button.on, .p {
   margin: 22px 0 8px;
   box-shadow: var(--shadow);
 }
-.wheel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.wheel-title {
-  margin: 0;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -.02em;
-  color: var(--t);
-}
-.wheel-range {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--m);
-  font-size: 13px;
-  font-weight: 600;
-  margin: 6px 0 14px;
-}
+.wheel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.wheel-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: var(--t); }
+.wheel-range { display: flex; align-items: center; gap: 6px; color: var(--m); font-size: 13px; font-weight: 600; margin: 6px 0 14px; }
 .wheel-range svg { width: 15px; height: 15px; flex-shrink: 0; }
-.wheel-tabs {
-  display: inline-flex;
-  gap: 3px;
-  padding: 3px;
-  border-radius: 999px;
-  background: var(--s2);
-  border: 1px solid var(--l);
-}
-.wheel-tabs button {
-  padding: 5px 11px;
-  font-size: 12px;
-  font-weight: 700;
-  border-radius: 999px;
-  border: 0;
-  background: transparent;
-  color: var(--m);
-  box-shadow: none;
-}
-.wheel-tabs button.on {
-  background: var(--a);
-  color: #fff;
-}
-.wheel-tip {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 13px;
-  border-radius: 14px;
-  background: var(--g-soft);
-  color: var(--t);
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 14px;
-}
-.wheel-tip.neg {
-  background: var(--pa-soft);
-}
-.wheel-tip-dot {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  background: var(--g);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 800;
-}
-.wheel-tip.neg .wheel-tip-dot {
-  background: var(--pa);
-}
-.wheel-kpis {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 18px;
-}
-.wheel-kpi {
-  background: var(--s2);
-  border: 1px solid var(--l);
-  border-radius: 16px;
-  padding: 12px 14px;
-}
-.wheel-kpi small {
-  display: block;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--m);
-}
-.wheel-kpi strong {
-  display: block;
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -.02em;
-  margin-top: 4px;
-}
+.wheel-tabs { display: inline-flex; gap: 3px; padding: 3px; border-radius: 999px; background: var(--s2); border: 1px solid var(--l); }
+.wheel-tabs button { padding: 5px 11px; font-size: 12px; font-weight: 700; border-radius: 999px; border: 0; background: transparent; color: var(--m); box-shadow: none; }
+.wheel-tabs button.on { background: var(--a); color: #fff; }
+.wheel-tip { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-radius: 14px; background: var(--g-soft); color: var(--t); font-size: 13px; font-weight: 600; margin-bottom: 14px; }
+.wheel-tip.neg { background: var(--pa-soft); }
+.wheel-tip-dot { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; background: var(--g); color: #fff; font-size: 14px; font-weight: 800; }
+.wheel-tip.neg .wheel-tip-dot { background: var(--pa); }
+.wheel-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+.wheel-kpi { background: var(--s2); border: 1px solid var(--l); border-radius: 16px; padding: 12px 14px; }
+.wheel-kpi small { display: block; font-size: 12.5px; font-weight: 600; color: var(--m); }
+.wheel-kpi strong { display: block; font-size: 18px; font-weight: 800; letter-spacing: -.02em; margin-top: 4px; }
 .wheel-kpi strong.in { color: var(--g); }
 .wheel-kpi strong.out { color: var(--pa); }
-.wheel-subhead {
-  font-size: 15.5px;
-  font-weight: 800;
-  margin: 0 0 12px;
-  color: var(--t);
-}
-.wheel-body {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.wheel-legend {
-  flex: 1;
-  min-width: 0;
-  display: grid;
-  gap: 10px;
-}
-.leg-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: 13.5px;
-  line-height: 1.3;
-}
-.leg-dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  margin-top: 3px;
-}
-.leg-pct {
-  font-weight: 800;
-  color: var(--t);
-}
-.leg-lbl {
-  color: var(--m);
-  font-weight: 600;
-  word-break: break-word;
-}
-.leg-amt {
-  display: block;
-  font-size: 12px;
-  color: var(--m);
-  font-weight: 700;
-  margin-top: 1px;
-}
-.donut-wrap {
-  position: relative;
-  width: 132px;
-  height: 132px;
-  flex-shrink: 0;
-}
-.donut-wrap svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-  transform: rotate(-90deg);
-}
-.donut-center {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 16px;
-  pointer-events: none;
-}
-.donut-center small {
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--m);
-  text-transform: uppercase;
-  letter-spacing: .04em;
-}
-.donut-center strong {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--t);
-  margin-top: 1px;
-  line-height: 1.15;
-}
+.wheel-subhead { font-size: 15.5px; font-weight: 800; margin: 0 0 12px; color: var(--t); }
+.wheel-body { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.wheel-legend { flex: 1; min-width: 0; display: grid; gap: 10px; }
+.leg-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; line-height: 1.3; }
+.leg-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; margin-top: 3px; }
+.leg-pct { font-weight: 800; color: var(--t); }
+.leg-lbl { color: var(--m); font-weight: 600; word-break: break-word; }
+.leg-amt { display: block; font-size: 12px; color: var(--m); font-weight: 700; margin-top: 1px; }
+.donut-wrap { position: relative; width: 132px; height: 132px; flex-shrink: 0; }
+.donut-wrap svg { width: 100%; height: 100%; display: block; transform: rotate(-90deg); }
+.donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; pointer-events: none; }
+.donut-center small { font-size: 10.5px; font-weight: 700; color: var(--m); text-transform: uppercase; letter-spacing: .04em; }
+.donut-center strong { font-size: 13px; font-weight: 800; color: var(--t); margin-top: 1px; line-height: 1.15; }
 
 /* Panel inline justo debajo de la tarjeta seleccionada */
 .inline-editor {
@@ -910,13 +791,13 @@ const parseNum = v => {
   return Number.isFinite(n) ? n : NaN;
 };
 
-/* ===== Estado de cuentas (Yape↔BCP por defecto + escalable) y crédito ===== */
+/* ===== Estado de cuentas (sin tarjeta ficticia de crédito) ===== */
 const baseCard = () => ({
   id: 'card_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-  banco: 'BBVA', nom: 'BBVA Start Perú', theme: 'bbva',
-  linea: 500, act: iso(new Date()), corte: 20, pago: 16, incl: true,
+  banco: 'BBVA', nom: 'Mi Tarjeta', theme: 'bbva',
+  linea: 1000, act: iso(new Date()), corte: 20, pago: 16, incl: true,
   desfase: 0, tea: 0, memb: 0, seguro: 0, presu: 0, moneda: 'S/',
-  estado: 'Hipotético', notas: '', compras: [], pagos: []
+  estado: 'Configurado por ti', notas: '', compras: [], pagos: [], addedByUser: true
 });
 const baseYapeBcp = () => ({
   id: 'yape_bcp',
@@ -930,7 +811,7 @@ const baseYapeBcp = () => ({
   note: 'Lo que entra o sale en Yape y en tu BCP se refleja en el mismo fondo.'
 });
 
-let S = { cards: [baseCard()], i: 0, accounts: [baseYapeBcp()], yape: [], vistos: [], porMarcar: [] };
+let S = { cards: [], i: 0, accounts: [baseYapeBcp()], yape: [], vistos: [], porMarcar: [] };
 let tab = 'Ingresos';
 let ab = {};
 let hoy = iso(new Date());
@@ -945,6 +826,7 @@ let showAddCardForm = false;
 let selectedItem = '';
 let addDraft = { kind: 'debit', bank: 'Interbank', theme: 'interbank', name: '', balance: '', linkTo: '', linea: 1000, corte: 20, pago: 16 };
 let delAccConfirm = '';
+let delCardConfirm = -1;
 let accMsg = '';
 
 try {
@@ -952,13 +834,18 @@ try {
   if (x) S = JSON.parse(x);
 } catch (e) { canSave = false; }
 
+const save = () => { try { canSave && localStorage.setItem('cf', JSON.stringify(S)); } catch (e) {} };
+
 function ensureState() {
-  S.cards = (S.cards && S.cards.length) ? S.cards : [baseCard()];
+  const rawCards = Array.isArray(S.cards) ? S.cards : [];
+  const cleaned = rawCards.filter(c => !(c && c.estado === 'Hipotético' && (!c.compras || !c.compras.length) && (!c.pagos || !c.pagos.length) && !c.addedByUser));
+  const removedDummy = cleaned.length !== rawCards.length;
+  S.cards = cleaned;
   S.cards.forEach((c, idx) => {
     if (!c.id) c.id = 'card_' + idx;
     if (!c.theme) c.theme = /interbank/i.test(c.banco + ' ' + c.nom) ? 'interbank' : /bcp/i.test(c.banco + ' ' + c.nom) ? 'bcp' : /scotia/i.test(c.banco + ' ' + c.nom) ? 'scotiabank' : 'bbva';
   });
-  S.i = Math.min(S.i || 0, S.cards.length - 1);
+  S.i = S.cards.length ? Math.min(Math.max(0, S.i || 0), S.cards.length - 1) : 0;
   if (!Array.isArray(S.accounts) || !S.accounts.length) {
     S.accounts = [baseYapeBcp()];
   }
@@ -969,18 +856,16 @@ function ensureState() {
   });
   S.vistos = S.vistos || [];
   S.porMarcar = S.porMarcar || [];
+  if (removedDummy) save();
 }
 ensureState();
 
-const save = () => { try { canSave && localStorage.setItem('cf', JSON.stringify(S)); } catch (e) {} };
-const C = () => S.cards[S.i] || S.cards[0];
+const C = () => S.cards[S.i] || null;
 const MF = (mon, x) => (mon || 'S/') + ' ' + Number(x || 0).toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const M = x => MF(C().moneda || 'S/', x);
+const M = x => MF(C()?.moneda || 'S/', x);
 
 function visibleCreditCards() {
-  return S.cards
-    .map((c, idx) => ({ c, idx }))
-    .filter(({ c }) => c.estado !== 'Hipotético' || c.compras.length > 0 || c.pagos.length > 0 || c.addedByUser);
+  return S.cards.map((c, idx) => ({ c, idx }));
 }
 
 function accountStats(acc, monthPrefix) {
@@ -1050,7 +935,7 @@ function alerts(d) {
 const table = q => `<div class="tw"><table><tr><th>Cuota</th><th>Importe</th><th>Corte</th><th>Vence</th><th>Días</th></tr>${q.map(x => `<tr><td>${x.j}/${x.n}</td><td>${M(x.monto)}</td><td>${F(x.corte)}</td><td>${F(x.vence)}</td><td>${days(hoy, x.vence)}</td></tr>`).join('')}</table></div>`;
 const inp = (id, t, type, val, ex = '') => `<label>${t}<input id="${id}" type="${type}" value="${esc(val)}" ${ex}></label>`;
 
-/* ===== Rueda Financiera (Ingresos vs Egresos / Top Gastos) ===== */
+/* ===== Rueda Financiera ===== */
 function financeWheelHTML(monthList, ingMes, egrMes) {
   const dHoy = D(hoy);
   const lastDay = new Date(dHoy.getFullYear(), dHoy.getMonth() + 1, 0).getDate();
@@ -1247,7 +1132,7 @@ function creditCardHTML(c, idx, isSelected, clickable) {
   </div>`;
 }
 
-function creditEditorHTML(c) {
+function creditEditorHTML(c, idx) {
   const g = a => a.map(([k, t, y]) => inp('c_' + k, t, y, c[k])).join('');
   return `<div class="box inline-editor" style="border-left-color:var(--a)">
     <div class="row" style="margin-bottom:6px">
@@ -1255,8 +1140,11 @@ function creditEditorHTML(c) {
       <button type="button" class="mini-del" data-a="close-editor">Cerrar</button>
     </div>
     <div class="grid">${g([['nom', 'Nombre de la tarjeta', 'text'], ['linea', 'Línea de crédito', 'number'], ['corte', 'Día de corte', 'number'], ['pago', 'Día límite de pago', 'number']])}</div>
-    <details data-k="av" ${ab.av ? 'open' : ''}><summary>Opciones avanzadas</summary><div class="grid">${g([['banco', 'Banco', 'text'], ['act', 'Activación', 'date'], ['desfase', 'Cortes de espera para la 1.ª cuota', 'number'], ['tea', 'TEA % (0 = sin dato)', 'number'], ['memb', 'Membresía anual', 'number'], ['seguro', 'Seguros y comisiones al mes', 'number'], ['presu', 'Tu presupuesto mensual', 'number'], ['moneda', 'Símbolo de moneda', 'text'], ['notas', 'Condiciones especiales', 'text']])}<label>Compra el mismo día del corte<select id="c_incl"><option value="1">Entra en ese corte</option><option value="" ${c.incl ? '' : 'selected'}>Pasa al siguiente</option></select></label></div>
+    <details data-k="av" ${ab.av ? 'open' : ''}><summary>Opciones avanzadas (TEA, membresía, seguros)</summary><div class="grid">${g([['banco', 'Banco', 'text'], ['act', 'Activación', 'date'], ['desfase', 'Cortes de espera para la 1.ª cuota', 'number'], ['tea', 'TEA % (0 = sin dato)', 'number'], ['memb', 'Membresía anual', 'number'], ['seguro', 'Seguros y comisiones al mes', 'number'], ['presu', 'Tu presupuesto mensual', 'number'], ['moneda', 'Símbolo de moneda', 'text'], ['notas', 'Condiciones especiales', 'text']])}<label>Compra el mismo día del corte<select id="c_incl"><option value="1">Entra en ese corte</option><option value="" ${c.incl ? '' : 'selected'}>Pasa al siguiente</option></select></label></div>
     <p class="row"><button type="button" class="btn-danger" data-a="clr">${borrar ? 'Toca otra vez para borrar' : 'Borrar compras y pagos'}</button></p></details>
+    <p class="row" style="margin-bottom:0">
+      <button type="button" class="btn-danger" data-a="del-card" data-j="${idx}">${delCardConfirm === idx ? 'Toca otra vez para eliminar tarjeta' : 'Quitar tarjeta'}</button>
+    </p>
   </div>`;
 }
 
@@ -1298,7 +1186,9 @@ const V = {
           <select id="mm_ch">
             <option value="Yape">Yape</option>
             <option value="BCP">BCP (vinculado a Yape)</option>
-            <option value="Transferencia">Transferencia</option>
+            <option value="Plin">Plin</option>
+            <option value="Interbank">Interbank</option>
+            <option value="BBVA">BBVA</option>
             <option value="Efectivo">Efectivo</option>
           </select>
         </label>
@@ -1453,7 +1343,7 @@ const V = {
     }).join('')}
     ${credits.map(({ c, idx }) => {
       const isSel = selectedItem === 'card:' + idx;
-      return creditCardHTML(c, idx, isSel, true) + (isSel ? creditEditorHTML(c) : '');
+      return creditCardHTML(c, idx, isSel, true) + (isSel ? creditEditorHTML(c, idx) : '');
     }).join('')}
 
     <button type="button" class="add-card-slot" data-a="toggle-add-card">
@@ -1462,6 +1352,16 @@ const V = {
   },
 
   Cuotas() {
+    if (!S.cards.length) {
+      return `<section class="empty-state">
+        <div class="empty-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>
+        </div>
+        <h3>Upss…</h3>
+        <p>Al parecer aún no has agregado ninguna tarjeta de crédito. Dale a este botón para agregar una y simular tus compras en cuotas, fechas de corte y pagos.</p>
+        <button type="button" class="p wide" data-a="go-add-credit">+ Agregar tarjeta de crédito</button>
+      </section>`;
+    }
     const c = C(), d = data();
     const p = sim || { nom: '', monto: 300, fecha: hoy, tipo: 'sin', n: 3, com: '', proc: '' };
     const det = (k, t, h) => `<details data-k="${k}" ${ab[k] ? 'open' : ''}><summary>${t}</summary>${h}</details>`;
@@ -1488,7 +1388,9 @@ const V = {
   },
 
   Calendario() {
-    const c = C(), d = data(), fin = iso(md(D(hoy).getFullYear(), D(hoy).getMonth() + meses, D(hoy).getDate())), ini = iso(md(D(hoy).getFullYear(), D(hoy).getMonth() - 1, 1)), e = [];
+    const c = C();
+    if (!c) return '';
+    const d = data(), fin = iso(md(D(hoy).getFullYear(), D(hoy).getMonth() + meses, D(hoy).getDate())), ini = iso(md(D(hoy).getFullYear(), D(hoy).getMonth() - 1, 1)), e = [];
     const add = (f, col, t, info) => f >= ini && f <= fin && e.push({ f, col, t, info });
     c.compras.forEach(p => add(p.proc || p.fecha, 'var(--a)', 'Compra: ' + esc(p.nom), M(+p.monto)));
     c.pagos.forEach(p => add(p.fecha, 'var(--g)', 'Pago realizado', M(+p.monto)));
@@ -1518,9 +1420,9 @@ const W = 56;
 let base0 = '', sel = -1;
 const at = i => { const b = D(base0); return new Date(b.getFullYear(), b.getMonth(), b.getDate() + i); };
 function initFlow() {
-  const el = $('fl');
-  if (!el) return;
-  const c = C(), f = $('fecha').value || hoy, h = D(f < hoy ? f : hoy);
+  const el = $('fl'), c = C();
+  if (!el || !c) return;
+  const f = $('fecha').value || hoy, h = D(f < hoy ? f : hoy);
   base0 = iso(new Date(h.getFullYear(), h.getMonth() - 1, 1));
   const N = Math.max(760, days(base0, f) + 90);
   el.innerHTML = Array.from({ length: N }, (_, i) => {
@@ -1545,8 +1447,9 @@ function initFlow() {
 }
 let Q = [], off = 0;
 function cal() {
-  if (!sim || !$('mini')) return;
-  const c = C(), s = D(sim.fecha), m = new Date(s.getFullYear(), s.getMonth() + off, 1), y = m.getFullYear(), mm = m.getMonth();
+  const c = C();
+  if (!sim || !$('mini') || !c) return;
+  const s = D(sim.fecha), m = new Date(s.getFullYear(), s.getMonth() + off, 1), y = m.getFullYear(), mm = m.getMonth();
   $('mini').innerHTML = `<div class="box mc"><div class="row"><button type="button" data-a="cm" data-j="-1" aria-label="Mes anterior">‹</button><b>${m.toLocaleDateString('es-PE', { month: 'long', year: 'numeric' })}</b><button type="button" data-a="cm" data-j="1" aria-label="Mes siguiente">›</button></div><div class="cal">${['lu', 'ma', 'mi', 'ju', 'vi', 'sá', 'do'].map(x => `<small>${x}</small>`).join('')}${'<span></span>'.repeat((m.getDay() + 6) % 7)}${Array.from({ length: new Date(y, mm + 1, 0).getDate() }, (_, i) => {
     const f = iso(new Date(y, mm, i + 1)), v = Q.find(x => x.vence == f), k = Q.find(x => x.corte == f), is = d => iso(md(y, mm, d)) == f;
     const [cl, t] = f == sim.fecha ? ['on', 'Compra'] : v ? ['pa', 'Pago ' + v.j] : k ? ['co', 'Corte ' + k.j] : is(c.corte) ? ['co', 'Corte'] : is(c.pago) ? ['pa', 'Pago'] : ['', ''];
@@ -1556,8 +1459,9 @@ function cal() {
 function mark() { const el = $('fl'); if (!el) return; const a = el.children; el.querySelector('.on')?.classList.remove('on'); a[sel]?.classList.add('on'); }
 const read = () => ({ nom: $('nom')?.value || 'Compra', monto: +($('monto')?.value || 0), fecha: $('fecha')?.value || hoy, tipo: $('tipo')?.value || 'sin', n: +($('n')?.value || 3), com: $('com')?.value || '', proc: $('proc')?.value || '' });
 function upd() {
-  if (!$('res')) return;
-  const c = C(), p = read();
+  const c = C();
+  if (!$('res') || !c) return;
+  const p = read();
   if (!(p.monto > 0)) { sim = null; $('res').innerHTML = '<p>Escribe un importe mayor que 0.</p>'; return; }
   sim = p;
   const q = plan(c, p), d = data(p), it = (col, f, t) => `<li style="--c:var(--${col})"><small>${F(f)}</small><br><b>${t}</b></li>`;
@@ -1592,7 +1496,7 @@ function draw() {
   if ($('user-pill')) $('user-pill').textContent = AUTH.user ? 'Hola, ' + AUTH.user : 'Control financiero';
   drawNav();
   $('v').innerHTML = V[tab]();
-  if (tab == 'Cuotas') { sync(); initFlow(); }
+  if (tab == 'Cuotas' && S.cards.length) { sync(); initFlow(); }
 }
 
 /* ===== Eventos ===== */
@@ -1620,6 +1524,17 @@ document.addEventListener('click', e => {
   }
   if (a == 'day') { if (+$('fl').dataset.m > 4) { $('fl').dataset.m = 0; return; } $('fl').scrollTo({ left: +j * W, behavior: 'smooth' }); return; }
   if (a == 'go-sheets') { tab = 'Ajustes'; ab.gs = true; draw(); return; }
+  if (a == 'go-add-credit') {
+    tab = 'Tarjetas';
+    showAddCardForm = true;
+    addDraft.kind = 'credit';
+    selectedItem = '';
+    accMsg = '';
+    delCardConfirm = -1;
+    draw();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
   if (a == 'toggle-manual') { showManualForm = !showManualForm; draw(); return; }
   if (a == 'toggle-add-card') { showAddCardForm = !showAddCardForm; accMsg = ''; draw(); return; }
   if (a == 'mfilter') { movFilter = j; draw(); return; }
@@ -1629,11 +1544,12 @@ document.addEventListener('click', e => {
     setTimeout(() => document.querySelector('.inline-editor')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
     return;
   }
-  if (a == 'jump-add') { tab = 'Tarjetas'; showAddCardForm = true; selectedItem = ''; accMsg = ''; draw(); return; }
+  if (a == 'jump-add') { tab = 'Tarjetas'; showAddCardForm = true; addDraft.kind = 'debit'; selectedItem = ''; accMsg = ''; draw(); return; }
   if (a == 'pick-item') {
     selectedItem = (selectedItem === j) ? '' : j;
     if (selectedItem.startsWith('card:')) S.i = +selectedItem.slice(5);
     delAccConfirm = '';
+    delCardConfirm = -1;
     accMsg = '';
     draw();
     if (selectedItem) {
@@ -1641,7 +1557,7 @@ document.addEventListener('click', e => {
     }
     return;
   }
-  if (a == 'close-editor') { selectedItem = ''; delAccConfirm = ''; accMsg = ''; draw(); return; }
+  if (a == 'close-editor') { selectedItem = ''; delAccConfirm = ''; delCardConfirm = -1; accMsg = ''; draw(); return; }
   if (a == 'draft-kind') { addDraft.kind = j; draw(); return; }
   if (a == 'draft-bank') { const [bk, th] = j.split('|'); addDraft.bank = bk; addDraft.theme = th; draw(); return; }
   if (a == 'del-acc') {
@@ -1652,13 +1568,23 @@ document.addEventListener('click', e => {
     accMsg = '';
     save(); return draw();
   }
-  if (a == 'tab') { tab = j; borrar = 0; resetAuthConfirm = 0; delAccConfirm = ''; accMsg = ''; }
-  if (a == 'add') { c.compras.push(sim); sim = null; ab.com = true; }
-  if (a == 'del') c.compras.splice(j, 1);
-  if (a == 'dp') c.pagos.splice(j, 1);
-  if (a == 'pay') { const m = +$('pm').value; if (!(m > 0)) return; c.pagos.push({ monto: m, fecha: $('pf').value || hoy }); }
+  if (a == 'del-card') {
+    const idx = +j;
+    if (delCardConfirm !== idx) { delCardConfirm = idx; return draw(); }
+    S.cards.splice(idx, 1);
+    S.i = S.cards.length ? Math.min(S.i, S.cards.length - 1) : 0;
+    selectedItem = '';
+    delCardConfirm = -1;
+    sim = null;
+    save(); return draw();
+  }
+  if (a == 'tab') { tab = j; borrar = 0; resetAuthConfirm = 0; delAccConfirm = ''; delCardConfirm = -1; accMsg = ''; }
+  if (a == 'add') { if (!c || !sim) return; c.compras.push(sim); sim = null; ab.com = true; }
+  if (a == 'del') { if (!c) return; c.compras.splice(j, 1); }
+  if (a == 'dp') { if (!c) return; c.pagos.splice(j, 1); }
+  if (a == 'pay') { if (!c) return; const m = +$('pm').value; if (!(m > 0)) return; c.pagos.push({ monto: m, fecha: $('pf').value || hoy }); }
   if (a == 'meses') meses = +j;
-  if (a == 'clr') { if (borrar) { c.compras = []; c.pagos = []; borrar = 0; } else borrar = 1; }
+  if (a == 'clr') { if (!c) return; if (borrar) { c.compras = []; c.pagos = []; borrar = 0; } else borrar = 1; }
   save();
   draw();
 });
@@ -1672,7 +1598,7 @@ document.addEventListener('input', e => {
   if (t.id === 'na_linea') { addDraft.linea = t.value; return; }
   if (t.id === 'na_corte') { addDraft.corte = t.value; return; }
   if (t.id === 'na_pago') { addDraft.pago = t.value; return; }
-  if (tab != 'Cuotas' || !['monto', 'tipo', 'n', 'fecha', 'nom', 'com', 'proc'].includes(t.id)) return;
+  if (tab != 'Cuotas' || !S.cards.length || !['monto', 'tipo', 'n', 'fecha', 'nom', 'com', 'proc'].includes(t.id)) return;
   if (t.id == 'n') sync();
   if (t.id == 'fecha') { if (t.value > '2000' && t.value < '2100') { sim = read(); initFlow(); } }
   else upd();
@@ -1689,6 +1615,7 @@ document.addEventListener('change', e => {
   if (t.id == 'sel') { S.i = +t.value; sim = null; }
   else if (t.id.startsWith('c_')) {
     const k = t.id.slice(2), c = C();
+    if (!c) return;
     let v = t.value;
     if (k == 'incl') v = !!v;
     else if (t.type == 'number') { v = Math.max(0, +v); if (k == 'corte' || k == 'pago') v = Math.min(31, Math.max(1, v | 0)); }
@@ -1699,7 +1626,7 @@ document.addEventListener('change', e => {
   draw();
 });
 
-/* ===== Conexión con Google Sheets y bandeja de Yape ===== */
+/* ===== Conexión con Google Sheets y bandeja ===== */
 const GS_KEY = 'cf_gs';
 let gs = { url: '', key: '' };
 let inbox = [];
@@ -1721,6 +1648,23 @@ function toDate(value) {
   return iso(new Date());
 }
 const isIncome = mv => /recib|ingres|abono/i.test(mv.tipo);
+const detectChannel = mv => {
+  const src = String(mv.origen || '') + ' ' + String(mv.tipo || '');
+  if (/plin/i.test(src)) return 'Plin';
+  if (/interbank/i.test(src)) return 'Interbank';
+  if (/bbva/i.test(src)) return 'BBVA';
+  if (/bcp/i.test(src) && !/yape/i.test(src)) return 'BCP';
+  return 'Yape';
+};
+const guessAccId = mv => {
+  const ch = detectChannel(mv).toLowerCase();
+  const hit = S.accounts.find(a =>
+    (a.linked || []).some(l => l.toLowerCase().includes(ch)) ||
+    String(a.bank || '').toLowerCase().includes(ch) ||
+    String(a.name || '').toLowerCase().includes(ch)
+  );
+  return hit ? hit.id : S.accounts[0].id;
+};
 const isTwin = mv => inbox.concat(S.yape).some(o => String(o.id) !== String(mv.id) &&
   o.origen !== mv.origen &&
   toAmount(o.monto) === toAmount(mv.monto) &&
@@ -1784,6 +1728,8 @@ async function syncSheet(includeProcessed = false) {
 function movementCard(mv) {
   const id = esc(mv.id), income = isIncome(mv);
   const credits = visibleCreditCards();
+  const defAcc = guessAccId(mv);
+  const ch = detectChannel(mv);
   return `<article class="mov ${income ? 'mov-in' : 'mov-out'}">
     <div class="row">
       <small>${F(toDate(mv.fecha))} · ${esc(mv.origen)} · ${esc(mv.tipo)}</small>
@@ -1794,11 +1740,11 @@ function movementCard(mv) {
     <div class="grid">
       <label>Concepto<input data-f="nom" value="${esc(mv.concepto)}"></label>
       <label>Fecha<input data-f="fecha" type="date" value="${toDate(mv.fecha)}"></label>
-      <label>Cuenta destino<select data-f="acc">${S.accounts.map(a => `<option value="${esc(a.id)}">${esc(a.bank)}</option>`).join('')}</select></label>
+      <label>Cuenta destino<select data-f="acc">${S.accounts.map(a => `<option value="${esc(a.id)}" ${a.id === defAcc ? 'selected' : ''}>${esc(a.bank)}</option>`).join('')}</select></label>
       ${credits.length ? `<label>Cuotas (si es crédito)<select data-f="n">${[1, 2, 3, 6, 12].map(n => `<option value="${n}" ${n === (+mv.cuotas || 1) ? 'selected' : ''}>${n}</option>`).join('')}</select></label>` : ''}
     </div>
     <div class="mov-actions">
-      <button type="button" data-a="gs-yape" data-j="${id}">${income ? 'Ingreso' : 'Gasto'} (Yape/BCP)</button>
+      <button type="button" data-a="gs-yape" data-j="${id}">${income ? 'Ingreso' : 'Gasto'} (${esc(ch)})</button>
       <button type="button" data-a="gs-no" data-j="${id}">Descartar</button>
       ${credits.length ? `<button type="button" data-a="gs-pago" data-j="${id}">Pago a tarjeta</button><button type="button" data-a="gs-compra" data-j="${id}">Compra crédito</button>` : ''}
     </div>
@@ -1807,7 +1753,7 @@ function movementCard(mv) {
 function connectionView() {
   return `<details data-k="gs" class="connection" ${ab.gs ? 'open' : ''}>
     <summary>Conexión con Google Sheets ${gs.url ? '(conectado)' : ''}</summary>
-    <p><small>Se guarda solo en este dispositivo. Recibe tus Yapes (y futuros correos de BCP/Interbank/BBVA).</small></p>
+    <p><small>Se guarda solo en este dispositivo. Recibe tus Yapes y alertas de BCP, Interbank, BBVA y Plin.</small></p>
     <label>URL que termina en /exec<input id="gs_url" type="url" autocapitalize="off" value="${esc(gs.url)}"></label>
     <label>Clave secreta<input id="gs_key" type="password" value="${esc(gs.key)}"></label>
     <p class="status">${esc(gsMsg)}</p>
@@ -1843,11 +1789,10 @@ function gsClick(button) {
   const monto = toAmount(mv.monto), fecha = field('fecha') || toDate(mv.fecha), nom = field('nom') || 'Movimiento';
   const accId = field('acc') || S.accounts[0].id;
   if (action !== 'gs-no' && !(monto > 0)) { gsMsg = 'Ese movimiento no tiene un monto válido.'; return draw(); }
-  if (action === 'gs-pago') C().pagos.push({ monto, fecha, ref: id });
-  if (action === 'gs-compra') { const n = +field('n') || 1; C().compras.push({ nom, monto, fecha, tipo: n > 1 ? 'sin' : 'una', n, com: 'Yape', proc: '', ref: id }); }
+  if (action === 'gs-pago' && C()) C().pagos.push({ monto, fecha, ref: id });
+  if (action === 'gs-compra' && C()) { const n = +field('n') || 1; C().compras.push({ nom, monto, fecha, tipo: n > 1 ? 'sin' : 'una', n, com: detectChannel(mv), proc: '', ref: id }); }
   if (action === 'gs-yape') {
-    const channel = /bcp/i.test(mv.origen || '') ? 'BCP' : 'Yape';
-    S.yape.push({ id, accId, channel, origen: mv.origen, nom, monto, fecha, dir: isIncome(mv) ? 'in' : 'out' });
+    S.yape.push({ id, accId, channel: detectChannel(mv), origen: mv.origen, nom, monto, fecha, dir: isIncome(mv) ? 'in' : 'out' });
   }
   if (!S.vistos.includes(id)) S.vistos.push(id);
   if (!S.porMarcar.includes(id)) S.porMarcar.push(id);
