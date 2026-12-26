@@ -343,7 +343,7 @@ button.on, .p {
 #cuo[hidden] { display: none; }
 
 /* ===== Tarjetas Redondeadas Metálicas ===== */
-.card, button.card {
+.card {
   position: relative;
   display: block;
   width: 100%;
@@ -358,8 +358,11 @@ button.on, .p {
   box-shadow: var(--card-shadow);
   font-size: 13.5px;
   font-weight: 500;
+  transition: transform .15s ease, box-shadow .2s ease;
 }
-.card:before, button.card:before {
+.card[role="button"] { cursor: pointer; user-select: none; }
+.card[role="button"]:active { transform: scale(.985); }
+.card:before {
   content: '';
   position: absolute;
   inset: 0;
@@ -469,9 +472,22 @@ button.on, .p {
   position: relative; display: flex; align-items: center; justify-content: space-between;
   gap: 8px; margin-top: 14px; padding-top: 10px;
   border-top: 1px solid rgba(255, 255, 255, .15);
-  font-size: 12px; font-weight: 600; opacity: .90;
+  font-size: 12px; font-weight: 600; opacity: .92;
 }
-.card.is-selected { box-shadow: 0 0 0 2.5px var(--cyan), var(--card-shadow); }
+.card.is-selected { box-shadow: 0 0 0 2.5px var(--cyan), var(--card-shadow); margin-bottom: 10px; }
+
+/* Panel inline justo debajo de la tarjeta seleccionada */
+.inline-editor {
+  max-width: 480px;
+  margin: 0 auto 18px;
+  border-left: 4px solid var(--co);
+  box-shadow: var(--shadow);
+  animation: popIn .18s ease;
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 /* Viñetas rápidas de fondos */
 .funds-strip { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; }
@@ -526,9 +542,7 @@ button.on, .p {
   padding: 3px 8px; margin-top: 3px; font-size: 11px; border-radius: 8px;
   background: var(--s2); border: 1px solid var(--l); color: var(--m);
 }
-.ok-note {
-  color: var(--g); font-size: 13px; font-weight: 700; margin: 6px 0 0;
-}
+.ok-note { color: var(--g); font-size: 13px; font-weight: 700; margin: 8px 0 0; }
 
 /* ===== Grid, Cajas, Detalles y Tablas ===== */
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
@@ -690,6 +704,14 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, x => '&#' + x.charCodeAt() + ';');
 const F = s => D(s).toLocaleDateString('es-PE', { day: 'numeric', month: 'short', year: 'numeric' });
 const sum = a => Math.round(a.reduce((t, x) => t + (+x.monto || 0), 0) * 100) / 100;
+const parseNum = v => {
+  let s = String(v ?? '').trim().replace(/\s+/g, '');
+  if (!s) return NaN;
+  if (s.includes(',') && s.includes('.')) s = s.replace(/,/g, '');
+  else if (s.includes(',')) s = s.replace(',', '.');
+  const n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+};
 
 /* ===== Estado de cuentas (Yape↔BCP por defecto + escalable) y crédito ===== */
 const baseCard = () => ({
@@ -722,7 +744,7 @@ let canSave = true;
 let movFilter = 'all';
 let showManualForm = false;
 let showAddCardForm = false;
-let selectedItem = 'acc:yape_bcp';
+let selectedItem = '';
 let addDraft = { kind: 'debit', bank: 'Interbank', theme: 'interbank', name: '', balance: '', linkTo: '', linea: 1000, corte: 20, pago: 16 };
 let delAccConfirm = '';
 let accMsg = '';
@@ -830,7 +852,7 @@ function alerts(d) {
 const table = q => `<div class="tw"><table><tr><th>Cuota</th><th>Importe</th><th>Corte</th><th>Vence</th><th>Días</th></tr>${q.map(x => `<tr><td>${x.j}/${x.n}</td><td>${M(x.monto)}</td><td>${F(x.corte)}</td><td>${F(x.vence)}</td><td>${days(hoy, x.vence)}</td></tr>`).join('')}</table></div>`;
 const inp = (id, t, type, val, ex = '') => `<label>${t}<input id="${id}" type="${type}" value="${esc(val)}" ${ex}></label>`;
 
-/* ===== Componentes de Tarjetas Redondeadas ===== */
+/* ===== Componentes de Tarjetas Redondeadas y Editores Inline ===== */
 function debitCardHTML(acc, isSelected) {
   const month = hoy.slice(0, 7);
   const st = accountStats(acc, month);
@@ -838,7 +860,7 @@ function debitCardHTML(acc, isSelected) {
   const statusTag = acc.auto
     ? `<span class="card-tag"><i class="dot"></i>${gs.url ? 'Auto · Sheets' : 'Listo · Conectar Sheets'}</span>`
     : `<span class="card-tag">Manual · Escalable</span>`;
-  return `<button type="button" class="card theme-${esc(acc.theme || 'other')} ${isSelected ? 'is-selected' : ''}" data-a="pick-item" data-j="acc:${esc(acc.id)}">
+  return `<div role="button" tabindex="0" class="card theme-${esc(acc.theme || 'other')} ${isSelected ? 'is-selected' : ''}" data-a="pick-item" data-j="acc:${esc(acc.id)}">
     <div class="card-top">
       <div>
         <span class="card-bank">${esc(acc.bank)}</span>
@@ -858,19 +880,41 @@ function debitCardHTML(acc, isSelected) {
     </div>
     <div class="card-foot">
       <span>${links ? 'Mismo fondo para ' + esc(links) : 'Cuenta de fondos / débito'}</span>
-      <span>Tocar para editar ›</span>
+      <span>${isSelected ? 'Editando ▾' : 'Tocar para editar ›'}</span>
     </div>
-  </button>`;
+  </div>`;
+}
+
+function accountEditorHTML(acc) {
+  const st = accountStats(acc, hoy.slice(0, 7));
+  return `<div class="box inline-editor">
+    <div class="row" style="margin-bottom:6px">
+      <strong style="font-size:15px;margin:0">Editar ${esc(acc.bank)}</strong>
+      <button type="button" class="mini-del" data-a="close-editor">Cerrar</button>
+    </div>
+    <p style="margin-top:0"><small>${esc(acc.note || 'Cuenta de fondos independiente. Puedes ajustar el saldo real cuando quieras.')}</small></p>
+    <form id="edit-acc-form" data-acc="${esc(acc.id)}">
+      <div class="grid">
+        <label>Nombre de la cuenta<input id="ea_name" type="text" value="${esc(acc.name)}" required></label>
+        <label>Vínculos (separados por coma)<input id="ea_links" type="text" value="${esc((acc.linked || []).join(', '))}" placeholder="Yape, BCP"></label>
+        <label>Fondos actuales exactos (S/)<input id="ea_target" type="text" inputmode="decimal" value="${st.balance.toFixed(2)}" required></label>
+      </div>
+      ${accMsg ? `<p class="ok-note">${esc(accMsg)}</p>` : ''}
+      <p class="row" style="margin-bottom:0">
+        <button type="submit" class="p">Guardar cambios</button>
+        ${acc.id !== 'yape_bcp' ? `<button type="button" class="btn-danger" data-a="del-acc" data-j="${esc(acc.id)}">${delAccConfirm === acc.id ? 'Toca otra vez para quitar' : 'Quitar cuenta'}</button>` : ''}
+      </p>
+    </form>
+  </div>`;
 }
 
 function creditCardHTML(c, idx, isSelected, clickable) {
   const d = dataFor(c);
   const usedPct = c.linea > 0 ? Math.max(0, Math.min(100, (c.linea - d.disp) / c.linea * 100)) : 0;
-  const tag = clickable ? 'button' : 'div';
   const attrs = clickable
-    ? `type="button" class="card theme-${esc(c.theme || 'bbva')} ${isSelected ? 'is-selected' : ''}" data-a="pick-item" data-j="card:${idx}"`
+    ? `role="button" tabindex="0" class="card theme-${esc(c.theme || 'bbva')} ${isSelected ? 'is-selected' : ''}" data-a="pick-item" data-j="card:${idx}"`
     : `class="card theme-${esc(c.theme || 'bbva')}"`;
-  return `<${tag} ${attrs}>
+  return `<div ${attrs}>
     <div class="card-top">
       <div>
         <span class="card-bank">${esc(c.banco || 'Crédito')} · Crédito</span>
@@ -883,9 +927,22 @@ function creditCardHTML(c, idx, isSelected, clickable) {
     <div class="bar"><i style="width:${usedPct}%"></i></div>
     <div class="card-foot">
       <span>Corte: día ${c.corte} · Pago: día ${c.pago}</span>
-      <span>${clickable ? 'Editar ›' : 'Deuda: ' + MF(c.moneda, d.deuda)}</span>
+      <span>${clickable ? (isSelected ? 'Editando ▾' : 'Tocar para editar ›') : 'Deuda: ' + MF(c.moneda, d.deuda)}</span>
     </div>
-  </${tag}>`;
+  </div>`;
+}
+
+function creditEditorHTML(c) {
+  const g = a => a.map(([k, t, y]) => inp('c_' + k, t, y, c[k])).join('');
+  return `<div class="box inline-editor" style="border-left-color:var(--a)">
+    <div class="row" style="margin-bottom:6px">
+      <strong style="font-size:15px;margin:0">Editar ${esc(c.nom)}</strong>
+      <button type="button" class="mini-del" data-a="close-editor">Cerrar</button>
+    </div>
+    <div class="grid">${g([['nom', 'Nombre de la tarjeta', 'text'], ['linea', 'Línea de crédito', 'number'], ['corte', 'Día de corte', 'number'], ['pago', 'Día límite de pago', 'number']])}</div>
+    <details data-k="av" ${ab.av ? 'open' : ''}><summary>Opciones avanzadas</summary><div class="grid">${g([['banco', 'Banco', 'text'], ['act', 'Activación', 'date'], ['desfase', 'Cortes de espera para la 1.ª cuota', 'number'], ['tea', 'TEA % (0 = sin dato)', 'number'], ['memb', 'Membresía anual', 'number'], ['seguro', 'Seguros y comisiones al mes', 'number'], ['presu', 'Tu presupuesto mensual', 'number'], ['moneda', 'Símbolo de moneda', 'text'], ['notas', 'Condiciones especiales', 'text']])}<label>Compra el mismo día del corte<select id="c_incl"><option value="1">Entra en ese corte</option><option value="" ${c.incl ? '' : 'selected'}>Pasa al siguiente</option></select></label></div>
+    <p class="row"><button type="button" class="btn-danger" data-a="clr">${borrar ? 'Toca otra vez para borrar' : 'Borrar compras y pagos'}</button></p></details>
+  </div>`;
 }
 
 /* ===== Vistas Principales ===== */
@@ -917,7 +974,7 @@ const V = {
           <select id="mm_dir"><option value="in">Ingreso (+)</option><option value="out">Egreso (−)</option></select>
         </label>
         <label>Monto (S/)
-          <input id="mm_monto" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00" required>
+          <input id="mm_monto" type="text" inputmode="decimal" placeholder="0.00" required>
         </label>
         <label>Cuenta destino
           <select id="mm_acc">${S.accounts.map(a => `<option value="${esc(a.id)}">${esc(a.bank)} (${esc(a.name)})</option>`).join('')}</select>
@@ -1043,14 +1100,14 @@ const V = {
         </label>
         ${addDraft.kind === 'debit' ? `
           <label>Fondos actuales (S/)
-            <input id="na_bal" type="number" inputmode="decimal" step="0.01" placeholder="0.00" value="${esc(addDraft.balance)}">
+            <input id="na_bal" type="text" inputmode="decimal" placeholder="0.00" value="${esc(addDraft.balance)}">
           </label>
           <label>¿Vinculada a otra billetera? (opcional)
             <input id="na_link" type="text" placeholder="Ej. Plin (si comparten saldo)" value="${esc(addDraft.linkTo)}">
           </label>
         ` : `
           <label>Línea de crédito (S/)
-            <input id="na_linea" type="number" min="1" step="1" value="${esc(addDraft.linea)}" required>
+            <input id="na_linea" type="text" inputmode="decimal" value="${esc(addDraft.linea)}" required>
           </label>
           <label>Día de corte
             <input id="na_corte" type="number" min="1" max="31" value="${esc(addDraft.corte)}" required>
@@ -1063,44 +1120,6 @@ const V = {
       <p style="margin-bottom:0"><button type="submit" class="p wide">Agregar a mis tarjetas</button></p>
     </form>` : '';
 
-    let editorHTML = '';
-    if (selectedItem.startsWith('acc:')) {
-      const accId = selectedItem.slice(4);
-      const acc = S.accounts.find(a => a.id === accId) || S.accounts[0];
-      if (acc) {
-        const st = accountStats(acc, hoy.slice(0, 7));
-        editorHTML = `<details data-k="ed_acc" open style="--c:var(--co)">
-          <summary>Configurar ${esc(acc.bank)} · ${esc(acc.name)}</summary>
-          <p><small>${esc(acc.note || 'Cuenta de fondos independiente. Puedes ajustar el saldo real cuando quieras.')}</small></p>
-          <form id="edit-acc-form" data-acc="${esc(acc.id)}">
-            <div class="grid">
-              <label>Nombre de la cuenta<input id="ea_name" type="text" value="${esc(acc.name)}" required></label>
-              <label>Vínculos (separados por coma)<input id="ea_links" type="text" value="${esc((acc.linked || []).join(', '))}" placeholder="Yape, BCP"></label>
-              <label>Fondos actuales exactos (S/)<input id="ea_target" type="number" inputmode="decimal" step="0.01" value="${st.balance.toFixed(2)}" required></label>
-            </div>
-            ${accMsg ? `<p class="ok-note">${esc(accMsg)}</p>` : ''}
-            <p class="row" style="margin-bottom:0">
-              <button type="submit" class="p">Guardar cambios</button>
-              ${acc.id !== 'yape_bcp' ? `<button type="button" class="btn-danger" data-a="del-acc" data-j="${esc(acc.id)}">${delAccConfirm === acc.id ? 'Toca otra vez para quitar' : 'Quitar cuenta'}</button>` : ''}
-            </p>
-          </form>
-        </details>`;
-      }
-    } else if (selectedItem.startsWith('card:')) {
-      const idx = +selectedItem.slice(5);
-      const c = S.cards[idx];
-      if (c) {
-        S.i = idx;
-        const g = a => a.map(([k, t, y]) => inp('c_' + k, t, y, c[k])).join('');
-        editorHTML = `<details data-k="ed_card" open style="--c:var(--a)">
-          <summary>Configurar tarjeta ${esc(c.nom)}</summary>
-          <div class="grid">${g([['nom', 'Nombre de la tarjeta', 'text'], ['linea', 'Línea de crédito', 'number'], ['corte', 'Día de corte', 'number'], ['pago', 'Día límite de pago', 'number']])}</div>
-          <details data-k="av" ${ab.av ? 'open' : ''}><summary>Opciones avanzadas</summary><div class="grid">${g([['banco', 'Banco', 'text'], ['act', 'Activación', 'date'], ['desfase', 'Cortes de espera para la 1.ª cuota', 'number'], ['tea', 'TEA % (0 = sin dato)', 'number'], ['memb', 'Membresía anual', 'number'], ['seguro', 'Seguros y comisiones al mes', 'number'], ['presu', 'Tu presupuesto mensual', 'number'], ['moneda', 'Símbolo de moneda', 'text'], ['notas', 'Condiciones especiales', 'text']])}<label>Compra el mismo día del corte<select id="c_incl"><option value="1">Entra en ese corte</option><option value="" ${c.incl ? '' : 'selected'}>Pasa al siguiente</option></select></label></div>
-          <p class="row"><button type="button" class="btn-danger" data-a="clr">${borrar ? 'Toca otra vez para borrar' : 'Borrar compras y pagos'}</button></p></details>
-        </details>`;
-      }
-    }
-
     return `<div class="box row" style="margin-bottom:14px">
       <div>
         <small>Fondos totales en cuentas (${S.accounts.length})</small>
@@ -1111,14 +1130,18 @@ const V = {
     ${addForm}
 
     <h2>Mis cuentas y tarjetas (${totalCount})</h2>
-    ${S.accounts.map(acc => debitCardHTML(acc, selectedItem === 'acc:' + acc.id)).join('')}
-    ${credits.map(({ c, idx }) => creditCardHTML(c, idx, selectedItem === 'card:' + idx, true)).join('')}
+    ${S.accounts.map(acc => {
+      const isSel = selectedItem === 'acc:' + acc.id;
+      return debitCardHTML(acc, isSel) + (isSel ? accountEditorHTML(acc) : '');
+    }).join('')}
+    ${credits.map(({ c, idx }) => {
+      const isSel = selectedItem === 'card:' + idx;
+      return creditCardHTML(c, idx, isSel, true) + (isSel ? creditEditorHTML(c) : '');
+    }).join('')}
 
     <button type="button" class="add-card-slot" data-a="toggle-add-card">
       <span>+ Agregar otra tarjeta (Interbank, BBVA, BCP…)</span>
-    </button>
-
-    ${editorHTML}`;
+    </button>`;
   },
 
   Cuotas() {
@@ -1255,9 +1278,9 @@ function draw() {
   if (tab == 'Cuotas') { sync(); initFlow(); }
 }
 
-/* ===== Eventos (corregido: nunca bloquea botones submit de formularios) ===== */
+/* ===== Eventos ===== */
 document.addEventListener('click', e => {
-  const b = e.target.closest('button');
+  const b = e.target.closest('button, [data-a]');
   if (!b || b.type === 'submit') return;
   const a = b.dataset.a, j = b.dataset.j, c = C();
   if (a && a.startsWith('auth-')) { authClick(b); return; }
@@ -1283,15 +1306,30 @@ document.addEventListener('click', e => {
   if (a == 'toggle-manual') { showManualForm = !showManualForm; draw(); return; }
   if (a == 'toggle-add-card') { showAddCardForm = !showAddCardForm; accMsg = ''; draw(); return; }
   if (a == 'mfilter') { movFilter = j; draw(); return; }
-  if (a == 'jump-acc') { tab = 'Tarjetas'; selectedItem = j; showAddCardForm = false; accMsg = ''; draw(); return; }
-  if (a == 'jump-add') { tab = 'Tarjetas'; showAddCardForm = true; accMsg = ''; draw(); return; }
-  if (a == 'pick-item') { selectedItem = j; delAccConfirm = ''; accMsg = ''; draw(); return; }
+  if (a == 'jump-acc') {
+    tab = 'Tarjetas'; selectedItem = j; showAddCardForm = false; accMsg = ''; draw();
+    setTimeout(() => document.querySelector('.inline-editor')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+    return;
+  }
+  if (a == 'jump-add') { tab = 'Tarjetas'; showAddCardForm = true; selectedItem = ''; accMsg = ''; draw(); return; }
+  if (a == 'pick-item') {
+    selectedItem = (selectedItem === j) ? '' : j;
+    if (selectedItem.startsWith('card:')) S.i = +selectedItem.slice(5);
+    delAccConfirm = '';
+    accMsg = '';
+    draw();
+    if (selectedItem) {
+      setTimeout(() => document.querySelector('.inline-editor')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 40);
+    }
+    return;
+  }
+  if (a == 'close-editor') { selectedItem = ''; delAccConfirm = ''; accMsg = ''; draw(); return; }
   if (a == 'draft-kind') { addDraft.kind = j; draw(); return; }
   if (a == 'draft-bank') { const [bk, th] = j.split('|'); addDraft.bank = bk; addDraft.theme = th; draw(); return; }
   if (a == 'del-acc') {
     if (delAccConfirm !== j) { delAccConfirm = j; return draw(); }
     S.accounts = S.accounts.filter(x => x.id !== j);
-    selectedItem = 'acc:' + S.accounts[0].id;
+    selectedItem = '';
     delAccConfirm = '';
     accMsg = '';
     save(); return draw();
@@ -1662,7 +1700,7 @@ async function authClick(btn) {
   }
 }
 
-/* ===== Formularios (Login, Movimiento manual, Agregar cuenta, Editar cuenta) ===== */
+/* ===== Formularios ===== */
 document.addEventListener('submit', async e => {
   const id = e.target.id;
   if (id === 'auth-setup-form') {
@@ -1689,7 +1727,7 @@ document.addEventListener('submit', async e => {
   }
   if (id === 'manual-mov-form') {
     e.preventDefault();
-    const monto = +$('mm_monto').value;
+    const monto = parseNum($('mm_monto').value);
     if (!(monto > 0)) return;
     S.yape.push({
       id: 'man_' + Date.now(),
@@ -1711,27 +1749,29 @@ document.addEventListener('submit', async e => {
     if (addDraft.kind === 'debit') {
       const linkExtra = ($('na_link')?.value || '').trim();
       const linked = linkExtra ? [addDraft.bank, linkExtra] : [addDraft.bank];
+      const initBal = parseNum($('na_bal')?.value);
       const newAcc = {
         id: 'acc_' + Date.now(),
         bank: linked.length > 1 ? linked.join(' · ') : addDraft.bank,
         name,
         linked,
         theme: addDraft.theme,
-        baseBalance: +($('na_bal')?.value || 0),
+        baseBalance: Number.isNaN(initBal) ? 0 : initBal,
         moneda: 'S/',
         auto: false,
         note: linked.length > 1 ? 'Saldo compartido entre ' + linked.join(' y ') + '.' : 'Cuenta de fondos lista para llevar su saldo independiente.'
       };
       S.accounts.push(newAcc);
-      selectedItem = 'acc:' + newAcc.id;
-      accMsg = 'Cuenta agregada.';
+      selectedItem = '';
+      accMsg = '';
     } else {
+      const lin = parseNum($('na_linea')?.value);
       const newCard = {
         ...baseCard(),
         banco: addDraft.bank,
         nom: name,
         theme: addDraft.theme,
-        linea: Math.max(1, +($('na_linea')?.value || 500)),
+        linea: Math.max(1, Number.isNaN(lin) ? 500 : lin),
         corte: Math.min(31, Math.max(1, +($('na_corte')?.value || 20) | 0)),
         pago: Math.min(31, Math.max(1, +($('na_pago')?.value || 16) | 0)),
         estado: 'Configurado por ti',
@@ -1739,8 +1779,8 @@ document.addEventListener('submit', async e => {
       };
       S.cards.push(newCard);
       S.i = S.cards.length - 1;
-      selectedItem = 'card:' + S.i;
-      accMsg = 'Tarjeta de crédito agregada.';
+      selectedItem = '';
+      accMsg = '';
     }
     addDraft = { kind: 'debit', bank: 'Interbank', theme: 'interbank', name: '', balance: '', linkTo: '', linea: 1000, corte: 20, pago: 16 };
     showAddCardForm = false;
@@ -1755,14 +1795,14 @@ document.addEventListener('submit', async e => {
     const linked = $('ea_links').value.split(',').map(s => s.trim()).filter(Boolean);
     if (linked.length) {
       acc.linked = linked;
-      if (linked.length > 1) acc.bank = linked.join(' · ');
+      acc.bank = linked.join(' · ');
     }
-    const target = +$('ea_target').value;
+    const target = parseNum($('ea_target').value);
     if (!Number.isNaN(target)) {
       const st = accountStats(acc);
       acc.baseBalance = Math.round((target - (st.allIn - st.allOut)) * 100) / 100;
     }
-    accMsg = 'Cambios y saldo guardados.';
+    accMsg = '✓ Cambios y saldo guardados.';
     save(); draw();
   }
 });
