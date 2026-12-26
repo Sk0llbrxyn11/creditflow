@@ -476,6 +476,203 @@ button.on, .p {
 }
 .card.is-selected { box-shadow: 0 0 0 2.5px var(--cyan), var(--card-shadow); margin-bottom: 10px; }
 
+/* ===== Tarjeta de Rueda Financiera (Ingresos vs Egresos / Top gastos) ===== */
+.wheel-card {
+  background: var(--s);
+  border: 1px solid var(--l);
+  border-radius: 24px;
+  padding: 20px 18px 20px;
+  margin: 22px 0 8px;
+  box-shadow: var(--shadow);
+}
+.wheel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.wheel-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--t);
+}
+.wheel-range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--m);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 6px 0 14px;
+}
+.wheel-range svg { width: 15px; height: 15px; flex-shrink: 0; }
+.wheel-tabs {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--s2);
+  border: 1px solid var(--l);
+}
+.wheel-tabs button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--m);
+  box-shadow: none;
+}
+.wheel-tabs button.on {
+  background: var(--a);
+  color: #fff;
+}
+.wheel-tip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: var(--g-soft);
+  color: var(--t);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.wheel-tip.neg {
+  background: var(--pa-soft);
+}
+.wheel-tip-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--g);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+}
+.wheel-tip.neg .wheel-tip-dot {
+  background: var(--pa);
+}
+.wheel-kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.wheel-kpi {
+  background: var(--s2);
+  border: 1px solid var(--l);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+.wheel-kpi small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--m);
+}
+.wheel-kpi strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  margin-top: 4px;
+}
+.wheel-kpi strong.in { color: var(--g); }
+.wheel-kpi strong.out { color: var(--pa); }
+.wheel-subhead {
+  font-size: 15.5px;
+  font-weight: 800;
+  margin: 0 0 12px;
+  color: var(--t);
+}
+.wheel-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.wheel-legend {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+}
+.leg-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+.leg-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.leg-pct {
+  font-weight: 800;
+  color: var(--t);
+}
+.leg-lbl {
+  color: var(--m);
+  font-weight: 600;
+  word-break: break-word;
+}
+.leg-amt {
+  display: block;
+  font-size: 12px;
+  color: var(--m);
+  font-weight: 700;
+  margin-top: 1px;
+}
+.donut-wrap {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  flex-shrink: 0;
+}
+.donut-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform: rotate(-90deg);
+}
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  pointer-events: none;
+}
+.donut-center small {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--m);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.donut-center strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--t);
+  margin-top: 1px;
+  line-height: 1.15;
+}
+
 /* Panel inline justo debajo de la tarjeta seleccionada */
 .inline-editor {
   max-width: 480px;
@@ -742,6 +939,7 @@ let sim = null;
 let borrar = 0;
 let canSave = true;
 let movFilter = 'all';
+let wheelMode = 'flow';
 let showManualForm = false;
 let showAddCardForm = false;
 let selectedItem = '';
@@ -851,6 +1049,123 @@ function alerts(d) {
 }
 const table = q => `<div class="tw"><table><tr><th>Cuota</th><th>Importe</th><th>Corte</th><th>Vence</th><th>Días</th></tr>${q.map(x => `<tr><td>${x.j}/${x.n}</td><td>${M(x.monto)}</td><td>${F(x.corte)}</td><td>${F(x.vence)}</td><td>${days(hoy, x.vence)}</td></tr>`).join('')}</table></div>`;
 const inp = (id, t, type, val, ex = '') => `<label>${t}<input id="${id}" type="${type}" value="${esc(val)}" ${ex}></label>`;
+
+/* ===== Rueda Financiera (Ingresos vs Egresos / Top Gastos) ===== */
+function financeWheelHTML(monthList, ingMes, egrMes) {
+  const dHoy = D(hoy);
+  const lastDay = new Date(dHoy.getFullYear(), dHoy.getMonth() + 1, 0).getDate();
+  const monthName = dHoy.toLocaleDateString('es-PE', { month: 'long' });
+  const rangeText = `Del 01 al ${String(lastDay).padStart(2, '0')} de ${monthName}`;
+  const net = Math.round((ingMes - egrMes) * 100) / 100;
+
+  let segments = [];
+  let total = 0;
+  let subTitle = 'Ingresos vs Egresos';
+  let centerLbl = 'Balance';
+  let centerVal = (net >= 0 ? '+' : '−') + MF('S/', Math.abs(net));
+
+  if (wheelMode === 'flow') {
+    total = ingMes + egrMes;
+    if (total > 0) {
+      if (ingMes > 0) segments.push({ label: 'Ingresos', amount: ingMes, color: 'var(--g)' });
+      if (egrMes > 0) segments.push({ label: 'Egresos', amount: egrMes, color: 'var(--pa)' });
+    }
+  } else {
+    subTitle = 'Tus top gastos';
+    const outs = monthList.filter(y => y.dir === 'out');
+    const grouped = new Map();
+    outs.forEach(y => {
+      const clean = String(y.nom || 'Movimientos').trim() || 'Movimientos';
+      const key = clean.toLowerCase();
+      const prev = grouped.get(key) || { label: clean, amount: 0 };
+      prev.amount = Math.round((prev.amount + (+y.monto || 0)) * 100) / 100;
+      grouped.set(key, prev);
+    });
+    const sorted = [...grouped.values()].sort((a, b) => b.amount - a.amount);
+    const palette = ['#d85a12', '#8440e6', '#2550ff', '#dc2c4c', '#0d9668'];
+    const top = sorted.slice(0, 4);
+    const rest = sorted.slice(4);
+    if (rest.length) {
+      top.push({ label: 'Otros gastos', amount: sum(rest.map(x => ({ monto: x.amount }))) });
+    }
+    total = egrMes;
+    segments = top.map((it, i) => ({ ...it, color: palette[i % palette.length] }));
+    centerLbl = 'Gastos';
+    centerVal = MF('S/', egrMes);
+  }
+
+  const R = 44;
+  const CIRC = 2 * Math.PI * R;
+  let offset = 0;
+  const rings = total > 0
+    ? segments.map(seg => {
+        const frac = seg.amount / total;
+        const dash = frac * CIRC;
+        const gap = segments.length > 1 ? Math.min(2.5, dash * 0.15) : 0;
+        const el = `<circle cx="60" cy="60" r="${R}" fill="none" stroke="${seg.color}" stroke-width="20" stroke-dasharray="${Math.max(0.5, dash - gap).toFixed(2)} ${CIRC.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}"/>`;
+        offset += dash;
+        return el;
+      }).join('')
+    : `<circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--l2)" stroke-width="20"/>`;
+
+  const legendHTML = total > 0
+    ? segments.map(seg => {
+        const pct = ((seg.amount / total) * 100).toFixed(1);
+        return `<div class="leg-item">
+          <span class="leg-dot" style="background:${seg.color}"></span>
+          <div style="min-width:0">
+            <span class="leg-pct">${pct}%</span> <span class="leg-lbl">${esc(seg.label)}</span>
+            <span class="leg-amt">${MF('S/', seg.amount)}</span>
+          </div>
+        </div>`;
+      }).join('')
+    : `<div class="leg-item"><span class="leg-dot" style="background:var(--l2)"></span><span class="leg-lbl">Sin movimientos aún este mes.</span></div>`;
+
+  const tipText = (ingMes === 0 && egrMes === 0)
+    ? 'Aquí verás el balance visual de tus ingresos y egresos del mes.'
+    : net >= 0
+      ? `Vas en positivo: tus ingresos superan tus egresos por ${MF('S/', net)}.`
+      : `Tus egresos superan tus ingresos del mes por ${MF('S/', Math.abs(net))}.`;
+
+  return `<section class="wheel-card" aria-label="Resumen visual de ingresos y egresos">
+    <div class="wheel-head">
+      <h3 class="wheel-title">Resumen Financiero</h3>
+      <div class="wheel-tabs">
+        <button type="button" class="${wheelMode === 'flow' ? 'on' : ''}" data-a="wmode" data-j="flow">Flujo</button>
+        <button type="button" class="${wheelMode === 'top' ? 'on' : ''}" data-a="wmode" data-j="top">Top gastos</button>
+      </div>
+    </div>
+    <div class="wheel-range">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+      <span>${esc(rangeText)}</span>
+    </div>
+    <div class="wheel-tip ${net < 0 ? 'neg' : ''}">
+      <span class="wheel-tip-dot">${net >= 0 ? '↗' : '!'}</span>
+      <span>${esc(tipText)}</span>
+    </div>
+    <div class="wheel-kpis">
+      <div class="wheel-kpi">
+        <small>Ingresos del mes</small>
+        <strong class="in">${MF('S/', ingMes)}</strong>
+      </div>
+      <div class="wheel-kpi">
+        <small>Egresos del mes</small>
+        <strong class="out">− ${MF('S/', egrMes)}</strong>
+      </div>
+    </div>
+    <p class="wheel-subhead">${subTitle}</p>
+    <div class="wheel-body">
+      <div class="wheel-legend">${legendHTML}</div>
+      <div class="donut-wrap">
+        <svg viewBox="0 0 120 120" aria-hidden="true">${rings}</svg>
+        <div class="donut-center">
+          <small>${centerLbl}</small>
+          <strong>${centerVal}</strong>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
 
 /* ===== Componentes de Tarjetas Redondeadas y Editores Inline ===== */
 function debitCardHTML(acc, isSelected) {
@@ -1066,7 +1381,9 @@ const V = {
     </div>`).join('') : `<div class="box">
       <small>No hay movimientos en este filtro. Toca <b>+ Nuevo</b> para registrar uno manual${gs.url ? ' o recupera tus Yapes ya procesados desde Google Sheets.' : '.'}</small>
       ${gs.url && !inbox.length ? `<p style="margin:10px 0 0"><button type="button" class="pill-btn" data-a="gs-reimport">Traer anteriores de Sheets</button></p>` : ''}
-    </div>`}`;
+    </div>`}
+
+    ${financeWheelHTML(monthList, ingMes, egrMes)}`;
   },
 
   Tarjetas() {
@@ -1306,6 +1623,7 @@ document.addEventListener('click', e => {
   if (a == 'toggle-manual') { showManualForm = !showManualForm; draw(); return; }
   if (a == 'toggle-add-card') { showAddCardForm = !showAddCardForm; accMsg = ''; draw(); return; }
   if (a == 'mfilter') { movFilter = j; draw(); return; }
+  if (a == 'wmode') { wheelMode = j; draw(); return; }
   if (a == 'jump-acc') {
     tab = 'Tarjetas'; selectedItem = j; showAddCardForm = false; accMsg = ''; draw();
     setTimeout(() => document.querySelector('.inline-editor')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
