@@ -642,6 +642,19 @@ button.on, .p {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Confirmación de importación de respaldo */
+.import-confirm {
+  margin: 12px 0;
+  padding: 13px 14px;
+  border-radius: 15px;
+  background: var(--w-soft);
+  border: 1px solid rgba(199, 107, 0, .28);
+  border-left: 4px solid var(--w);
+  animation: popIn .18s ease;
+}
+.import-confirm strong { display: block; font-size: 14px; color: var(--t); margin-bottom: 4px; }
+.import-confirm p { margin: 4px 0 10px; font-size: 13px; color: var(--t); }
+
 /* Viñetas rápidas de fondos */
 .funds-strip { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; }
 .funds-strip::-webkit-scrollbar { display: none; }
@@ -811,9 +824,12 @@ tr:last-child td { border-bottom: 0; }
 .status { color: var(--m); font-size: 13px; min-height: 18px; }
 .connection { border-left-color: var(--g); }
 .security { border-left-color: var(--co); }
+.backup { border-left-color: var(--a); }
 .connection label, .security label { margin: 10px 0; }
 :focus-visible { outline: 3px solid var(--a); outline-offset: 2px; }
 </style></head><body>
+
+<input id="bkp_file" type="file" accept=".json,application/json,text/plain" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none" tabindex="-1" aria-hidden="true">
 
 <section id="lock-screen" aria-label="Acceso seguro"></section>
 
@@ -888,7 +904,7 @@ const baseYapeBcp = () => ({
   note: 'Lo que entra o sale en Yape y en tu BCP se refleja en el mismo fondo.'
 });
 
-let S = { cards: [], i: 0, accounts: [baseYapeBcp()], yape: [], vistos: [], porMarcar: [] };
+let S = { cards: [], i: 0, accounts: [baseYapeBcp()], yape: [], vistos: [], porMarcar: [], descartados: [] };
 let tab = 'Ingresos';
 let ab = {};
 let hoy = iso(new Date());
@@ -902,6 +918,9 @@ let openQPay = -1;
 let calOff = 0;
 let calDaySel = '';
 let payMsg = '';
+let bkpMsg = '';
+let pendingImport = null;
+let bkpFallbackJson = '';
 let showManualForm = false;
 let showAddCardForm = false;
 let selectedItem = '';
@@ -925,18 +944,21 @@ function ensureState() {
   S.cards.forEach((c, idx) => {
     if (!c.id) c.id = 'card_' + idx;
     if (!c.theme) c.theme = /interbank/i.test(c.banco + ' ' + c.nom) ? 'interbank' : /bcp/i.test(c.banco + ' ' + c.nom) ? 'bcp' : /scotia/i.test(c.banco + ' ' + c.nom) ? 'scotiabank' : 'bbva';
+    c.compras = Array.isArray(c.compras) ? c.compras : [];
+    c.pagos = Array.isArray(c.pagos) ? c.pagos : [];
   });
   S.i = S.cards.length ? Math.min(Math.max(0, S.i || 0), S.cards.length - 1) : 0;
   if (!Array.isArray(S.accounts) || !S.accounts.length) {
     S.accounts = [baseYapeBcp()];
   }
-  S.yape = S.yape || [];
+  S.yape = Array.isArray(S.yape) ? S.yape : [];
   S.yape.forEach(y => {
     if (!y.accId) y.accId = S.accounts[0].id;
     if (!y.channel) y.channel = /bcp/i.test(y.origen || '') ? 'BCP' : 'Yape';
   });
-  S.vistos = S.vistos || [];
-  S.porMarcar = S.porMarcar || [];
+  S.vistos = Array.isArray(S.vistos) ? S.vistos : [];
+  S.porMarcar = Array.isArray(S.porMarcar) ? S.porMarcar : [];
+  S.descartados = Array.isArray(S.descartados) ? S.descartados : [];
   if (removedDummy) save();
 }
 ensureState();
@@ -963,7 +985,7 @@ function totalFunds() {
   return Math.round(S.accounts.reduce((t, a) => t + accountStats(a).balance, 0) * 100) / 100;
 }
 
-/* ===== Motor de Tarjetas de Crédito (Pagos parciales + Interés por atraso con TEA) ===== */
+/* ===== Motor de Tarjetas de Crédito (Pagos parciales + Interés estimado por atraso con TEA) ===== */
 function cutFor(c, s) {
   const d = D(s);
   let k = md(d.getFullYear(), d.getMonth(), c.corte);
@@ -1080,7 +1102,7 @@ function alerts(d) {
   if (d.next && days(hoy, d.next.vence) <= 7) a.push({ txt: `Vence ${M(d.toca)} el ${F(d.next.vence)}.`, danger: false });
   if (d.venc > 0) {
     a.push({
-      txt: `Tienes ${M(d.venc)} vencido` + (d.moraTotal > 0 ? ` (incluye ${M(d.moraTotal)} de interés por atraso con tu TEA de ${c.tea}%).` : `. Configura tu TEA % en Tarjetas para calcular el interés exacto por atraso.`),
+      txt: `Tienes ${M(d.venc)} vencido` + (d.moraTotal > 0 ? ` (incluye ${M(d.moraTotal)} de interés estimado según tu TEA de ${c.tea}%; el banco puede sumar moratorios o comisiones).` : `. Configura tu TEA % en Tarjetas para estimar el interés por atraso (no incluye moratorios ni comisiones).`),
       danger: true
     });
   }
@@ -1104,7 +1126,7 @@ function renderCuotasList(c, d) {
       <h3 class="sec-title">Mis cuotas (${pendCount})</h3>
       ${!(+c.tea > 0) ? `<button type="button" class="pill-btn" data-a="jump-card-tea">Configurar TEA %</button>` : `<span class="st-pill pending">TEA ${c.tea}%</span>`}
     </div>
-    <p class="sec-sub">${d.moraTotal > 0 ? `Incluye ${MF(c.moneda, d.moraTotal)} de intereses por atraso ya sumados a tu deuda.` : 'Toca cualquier cuota para hacer un abono parcial o pagarla completa.'}</p>
+    <p class="sec-sub">${d.moraTotal > 0 ? `Incluye ${MF(c.moneda, d.moraTotal)} de interés estimado por atraso según tu TEA (el banco puede sumar moratorios o comisiones).` : 'Toca cualquier cuota para hacer un abono parcial o pagarla completa.'}</p>
     ${needTeaBanner ? `<div class="al danger">Tienes cuotas con atraso pero tu TEA está en 0%. <button type="button" class="mini-del" style="margin-left:6px;color:var(--r);border-color:var(--r)" data-a="jump-card-tea">Poner TEA %</button></div>` : ''}
     <div class="seg" style="margin-top:8px">
       <button type="button" class="${qFilter === 'pend' ? 'on' : ''}" data-a="qfilter" data-j="pend">Pendientes (${pendCount})</button>
@@ -1139,7 +1161,7 @@ function renderCuotasList(c, d) {
               <small>${x.saldo > 0 ? (x.pagado > 0 ? 'falta pagar' : 'importe') : 'pagado'}</small>
             </div>
           </div>
-          ${x.mora > 0 ? `<div class="mora-pill">+ ${MF(c.moneda, x.mora)} interés por atraso (${x.lateDays} d)</div>` : (x.lateDays > 0 && !(+c.tea > 0) ? `<div class="mora-pill">${x.lateDays} días de atraso (TEA sin configurar)</div>` : '')}
+          ${x.mora > 0 ? `<div class="mora-pill">+ ${MF(c.moneda, x.mora)} interés est. (${x.lateDays} d atraso)</div>` : (x.lateDays > 0 && !(+c.tea > 0) ? `<div class="mora-pill">${x.lateDays} días de atraso (TEA sin configurar)</div>` : '')}
           ${x.pagado > 0 && x.saldo > 0 ? `
             <div class="q-prog"><i style="width:${pct}%"></i></div>
             <div class="q-prog-txt">Abonado ${MF(c.moneda, x.pagado)} de ${MF(c.moneda, x.total)} (${pct}%)</div>
@@ -1197,8 +1219,8 @@ function payPreviewHTML(c, d, amtVal, dateVal) {
   }
   if (lateD > 0) {
     return `<div class="pay-preview warn">
-      <b>Pago con ${lateD} día${lateD === 1 ? '' : 's'} de atraso:</b> ${extraInt > 0 ? `se sumarán aprox. <b>+ ${MF(c.moneda, extraInt)}</b> de interés (TEA ${c.tea}%).` : `configura tu TEA % en Tarjetas para calcular el interés por mora.`}<br>
-      Deuda tras este abono: <b>${MF(c.moneda, newDebt)}</b>.
+      <b>Pago con ${lateD} día${lateD === 1 ? '' : 's'} de atraso:</b> ${extraInt > 0 ? `se estima aprox. <b>+ ${MF(c.moneda, extraInt)}</b> de interés según tu TEA (${c.tea}%, sin moratorios ni cargos extra).` : `configura tu TEA % en Tarjetas para estimar el interés por atraso.`}<br>
+      Deuda estimada tras este abono: <b>${MF(c.moneda, newDebt)}</b>.
     </div>`;
   }
   return `<div class="pay-preview ok">
@@ -1220,7 +1242,7 @@ function renderPayCard(c, d) {
       <h3 class="sec-title">Registrar pago a tarjeta</h3>
       <span class="st-pill ${d.deuda > 0 ? 'soon' : 'paid'}">${d.deuda > 0 ? 'Deuda ' + MF(c.moneda, d.deuda) : 'Al día ✓'}</span>
     </div>
-    <p class="sec-sub">Puedes pagar el total del mes o hacer cualquier abono parcial; se descuenta de inmediato.</p>
+    <p class="sec-sub">Puedes pagar el total del mes o hacer cualquier abono parcial; si lo vinculas a una cuenta, borrarlo en cualquiera de los dos lados revierte ambos.</p>
     ${d.deuda > 0 ? `<div class="quick-chips">
       ${d.toca > 0 ? `<button type="button" class="quick-chip hi" data-a="fill-pm" data-j="${d.toca.toFixed(2)}">Te toca (${MF(c.moneda, d.toca)})</button>` : ''}
       ${d.deuda !== d.toca ? `<button type="button" class="quick-chip" data-a="fill-pm" data-j="${d.deuda.toFixed(2)}">Deuda total (${MF(c.moneda, d.deuda)})</button>` : ''}
@@ -1277,7 +1299,7 @@ function renderCreditCalendar(c, d) {
     const col = x.saldo <= 0 ? 'var(--g)' : x.vence < hoy ? 'var(--r)' : 'var(--pa)';
     const sub = x.saldo <= 0
       ? `Pagada ✓ · Facturada el ${F(x.corte)}`
-      : (x.mora > 0 ? `Incluye +${MF(c.moneda, x.mora)} interés · ` : '') + `Falta pagar · Corte ${F(x.corte)}`;
+      : (x.mora > 0 ? `Incluye +${MF(c.moneda, x.mora)} interés est. · ` : '') + `Falta pagar · Corte ${F(x.corte)}`;
     pushEv(x.vence, col, `Vence ${x.nom} (${x.j}/${x.n})`, sub, MF(c.moneda, x.saldo > 0 ? x.saldo : x.total));
   });
   if (!hasDueOnPayDay) {
@@ -1675,7 +1697,7 @@ const V = {
         <div class="mov-ico ${y.dir === 'in' ? 'in' : 'out'}">${y.dir === 'in' ? '↓' : '↑'}</div>
         <div style="min-width:0">
           <span class="mov-title">${esc(y.nom)}</span>
-          <span class="mov-meta">${F(y.fecha)} · ${esc(accName(y.accId))}${y.channel ? ' (' + esc(y.channel) + ')' : ''}</span>
+          <span class="mov-meta">${F(y.fecha)} · ${esc(accName(y.accId))}${y.channel ? ' (' + esc(y.channel) + ')' : ''}${y.linkId ? ' · Vinculado a tarjeta' : ''}</span>
         </div>
       </div>
       <div class="mov-right">
@@ -1800,7 +1822,7 @@ const V = {
             <div class="mov-ico in">✓</div>
             <div style="min-width:0">
               <span class="mov-title">${esc(x.note || 'Pago a tarjeta')}</span>
-              <span class="mov-meta">${F(x.fecha)}</span>
+              <span class="mov-meta">${F(x.fecha)}${x.linkId ? ' · Descontado de cuenta' : ''}</span>
             </div>
           </div>
           <div class="mov-right">
@@ -1835,7 +1857,7 @@ const V = {
   },
 
   Ajustes() {
-    return securityView() + connectionView();
+    return securityView() + connectionView() + backupView();
   }
 };
 
@@ -1914,7 +1936,7 @@ const NAV_ICONS = {
   'Ingresos': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
   'Tarjetas': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>',
   'Cuotas': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 14h4M8 18h8"/></svg>',
-  'Ajustes': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
+  'Ajustes': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
 };
 function drawNav() {
   const count = k => k == 'Ingresos' && inbox.length ? `<span class="badge">${inbox.length}</span>` : '';
@@ -1928,6 +1950,96 @@ function draw() {
   drawNav();
   $('v').innerHTML = V[tab]();
   if (tab == 'Cuotas' && S.cards.length) { sync(); initFlow(); }
+}
+
+/* ===== Respaldo Exportar (Compartir iOS + Fallback honesto) / Importar con confirmación ===== */
+async function exportBackup() {
+  const filename = `creditflow-respaldo-${hoy}.json`;
+  const jsonStr = JSON.stringify({ app: 'CreditFlow', version: 1, exportedAt: new Date().toISOString(), data: S }, null, 2);
+  bkpFallbackJson = '';
+  ab.bkp = true;
+
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isStandalone = !!(window.navigator.standalone || matchMedia('(display-mode: standalone)').matches);
+
+  if (navigator.share) {
+    let shareFile = null;
+    if (typeof File === 'function' && navigator.canShare) {
+      const fJson = new File([jsonStr], filename, { type: 'application/json' });
+      const fTxt = new File([jsonStr], filename, { type: 'text/plain' });
+      if (navigator.canShare({ files: [fJson] })) shareFile = fJson;
+      else if (navigator.canShare({ files: [fTxt] })) shareFile = fTxt;
+    }
+    if (shareFile) {
+      try {
+        await navigator.share({ files: [shareFile], title: 'Respaldo CreditFlow' });
+        bkpMsg = `Menú Compartir completado (${filename}). Confirma que el archivo aparezca en Archivos.`;
+        return draw();
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          bkpMsg = 'Exportación cancelada.';
+          return draw();
+        }
+      }
+    }
+    if (isIOS && isStandalone) {
+      try {
+        await navigator.share({ title: filename, text: jsonStr });
+        bkpMsg = 'Texto del respaldo enviado al menú Compartir. Guárdalo en Notas o Archivos.';
+        return draw();
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          bkpMsg = 'Exportación cancelada.';
+          return draw();
+        }
+      }
+    }
+  }
+
+  if (isIOS && isStandalone) {
+    bkpFallbackJson = jsonStr;
+    bkpMsg = 'Este modo de iPhone no permitió abrir Compartir. Usa "Copiar respaldo" abajo y pégalo en Notas o Archivos.';
+    return draw();
+  }
+
+  try {
+    const blob = new Blob([jsonStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url; link.download = filename;
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    bkpMsg = `Descarga iniciada (${filename}). Verifica que el archivo aparezca en Descargas o Archivos.`;
+  } catch (err) {
+    bkpFallbackJson = jsonStr;
+    bkpMsg = 'No se pudo descargar automáticamente. Usa "Copiar respaldo" abajo para guardarlo.';
+  }
+  draw();
+}
+
+function backupView() {
+  const confirmBox = pendingImport ? `<div class="import-confirm">
+    <strong>¿Reemplazar tus datos actuales?</strong>
+    <p>Archivo: <b>${esc(pendingImport.name)}</b>${pendingImport.exportedAt ? ' (' + esc(pendingImport.exportedAt) + ')' : ''}<br>
+    Contiene: <b>${pendingImport.stats.accounts} cuenta(s)</b>, <b>${pendingImport.stats.cards} tarjeta(s) de crédito</b> y <b>${pendingImport.stats.movs} movimiento(s)</b>.<br>
+    Esto borrará lo que tienes ahora en este dispositivo y lo reemplazará con el respaldo.</p>
+    <div class="row">
+      <button type="button" class="btn-danger" data-a="bkp-import-confirm">Confirmar y reemplazar</button>
+      <button type="button" data-a="bkp-import-cancel">Cancelar</button>
+    </div>
+  </div>` : '';
+
+  return `<details data-k="bkp" class="backup" ${ab.bkp || pendingImport || bkpFallbackJson ? 'open' : ''}>
+    <summary>Respaldo de datos (Exportar / Importar)</summary>
+    <p><small>Guarda una copia en JSON de tus cuentas, tarjetas, compras, pagos y movimientos. En iPhone abre el menú Compartir para guardarlo en <b>Archivos</b>. No incluye tu contraseña ni la clave de Sheets.</small></p>
+    ${confirmBox}
+    <p class="status">${esc(bkpMsg)}</p>
+    <div class="row">
+      <button type="button" class="p" data-a="bkp-export">Exportar respaldo</button>
+      <button type="button" data-a="bkp-import-pick">Importar respaldo</button>
+      ${bkpFallbackJson ? '<button type="button" data-a="bkp-copy">Copiar respaldo</button>' : ''}
+    </div>
+  </details>`;
 }
 
 /* ===== Eventos ===== */
@@ -1945,6 +2057,37 @@ document.addEventListener('click', e => {
     return;
   }
   if (!unlocked || !a) return;
+  if (a == 'bkp-export') { exportBackup(); return; }
+  if (a == 'bkp-import-pick') { $('bkp_file')?.click(); return; }
+  if (a == 'bkp-import-confirm') {
+    if (!pendingImport) return;
+    S = pendingImport.data;
+    pendingImport = null;
+    ensureState();
+    save();
+    selectedItem = '';
+    openQPay = -1;
+    ab.bkp = true;
+    bkpMsg = '✓ Respaldo restaurado correctamente.';
+    return draw();
+  }
+  if (a == 'bkp-import-cancel') {
+    pendingImport = null;
+    bkpMsg = 'Importación cancelada. Tus datos actuales siguen intactos.';
+    return draw();
+  }
+  if (a == 'bkp-copy') {
+    if (!bkpFallbackJson) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(bkpFallbackJson)
+        .then(() => { bkpMsg = '✓ JSON copiado al portapapeles. Pégalo en Notas o Archivos.'; draw(); })
+        .catch(() => { bkpMsg = 'No se pudo copiar al portapapeles desde este navegador.'; draw(); });
+    } else {
+      bkpMsg = 'Tu navegador no permite copiar automáticamente.';
+      draw();
+    }
+    return;
+  }
   if (a == 'op' || a == 'cu') { if (a == 'op') $('tipo').value = j; else $('n').value = j; sync(); upd(); return; }
   if (a == 'cm') { off += +j; cal(); return; }
   if (a == 'cd') {
@@ -2042,11 +2185,35 @@ document.addEventListener('click', e => {
     selectedItem = ''; delCardConfirm = -1; sim = null; openQPay = -1;
     save(); return draw();
   }
-  if (a == 'tab') { tab = j; borrar = 0; resetAuthConfirm = 0; delAccConfirm = ''; delCardConfirm = -1; accMsg = ''; payMsg = ''; openQPay = -1; }
+  if (a == 'tab') { tab = j; borrar = 0; resetAuthConfirm = 0; delAccConfirm = ''; delCardConfirm = -1; accMsg = ''; payMsg = ''; bkpMsg = ''; pendingImport = null; bkpFallbackJson = ''; openQPay = -1; }
   if (a == 'add') { if (!c || !sim) return; c.compras.push(sim); sim = null; payMsg = ''; ab.com = true; }
-  if (a == 'del') { if (!c) return; c.compras.splice(j, 1); openQPay = -1; }
-  if (a == 'dp') { if (!c) return; c.pagos.splice(j, 1); openQPay = -1; }
-  if (a == 'clr') { if (!c) return; if (borrar) { c.compras = []; c.pagos = []; borrar = 0; openQPay = -1; } else borrar = 1; }
+  if (a == 'del') {
+    if (!c) return;
+    const removed = c.compras.splice(+j, 1)[0];
+    if (removed && removed.ref && !S.descartados.includes(String(removed.ref))) {
+      S.descartados.push(String(removed.ref));
+    }
+    openQPay = -1;
+  }
+  if (a == 'dp') {
+    if (!c) return;
+    const removed = c.pagos.splice(+j, 1)[0];
+    if (removed && removed.linkId) {
+      S.yape = S.yape.filter(y => y.linkId !== removed.linkId);
+    }
+    if (removed && removed.ref && !S.descartados.includes(String(removed.ref))) {
+      S.descartados.push(String(removed.ref));
+    }
+    openQPay = -1;
+  }
+  if (a == 'clr') {
+    if (!c) return;
+    if (borrar) {
+      const linkIds = new Set(c.pagos.map(p => p.linkId).filter(Boolean));
+      if (linkIds.size) S.yape = S.yape.filter(y => !linkIds.has(y.linkId));
+      c.compras = []; c.pagos = []; borrar = 0; openQPay = -1;
+    } else borrar = 1;
+  }
   save();
   draw();
 });
@@ -2072,6 +2239,51 @@ document.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'sec_autolock') {
     AUTH.autoLock = Number(t.value); saveAuth(); secMsg = 'Preferencia de bloqueo guardada.'; return draw();
+  }
+  if (t.id === 'bkp_file') {
+    const file = t.files && t.files[0];
+    if (!file) { t.value = ''; return; }
+    file.text().then(txt => {
+      try {
+        const parsed = JSON.parse(txt);
+        const payload = parsed && parsed.data && (parsed.data.accounts || parsed.data.cards) ? parsed.data : parsed;
+        if (!payload || (!Array.isArray(payload.accounts) && !Array.isArray(payload.cards))) {
+          throw new Error('Formato no reconocido');
+        }
+        const exportedAt = parsed && parsed.exportedAt
+          ? new Date(parsed.exportedAt).toLocaleDateString('es-PE', { day: 'numeric', month: 'short', year: 'numeric' })
+          : '';
+        pendingImport = {
+          name: file.name || 'respaldo.json',
+          exportedAt,
+          data: payload,
+          stats: {
+            accounts: Array.isArray(payload.accounts) ? payload.accounts.length : 0,
+            cards: Array.isArray(payload.cards) ? payload.cards.length : 0,
+            movs: Array.isArray(payload.yape) ? payload.yape.length : 0
+          }
+        };
+        tab = 'Ajustes';
+        ab.bkp = true;
+        bkpMsg = '';
+        if (unlocked) draw();
+      } catch (err) {
+        pendingImport = null;
+        tab = 'Ajustes';
+        ab.bkp = true;
+        bkpMsg = 'No se pudo leer el archivo: no es un respaldo válido de CreditFlow.';
+        if (unlocked) draw();
+      }
+    }).catch(() => {
+      pendingImport = null;
+      tab = 'Ajustes';
+      ab.bkp = true;
+      bkpMsg = 'No se pudo leer el archivo seleccionado.';
+      if (unlocked) draw();
+    }).finally(() => {
+      t.value = '';
+    });
+    return;
   }
   if (!unlocked) return;
   if (t.id === 'pf') { updatePayPreview(); return; }
@@ -2171,15 +2383,18 @@ async function syncSheet(includeProcessed = false) {
     if (includeProcessed) {
       const used = new Set([
         ...S.yape.map(y => String(y.id)),
+        ...S.descartados.map(String),
         ...S.cards.flatMap(c => [...c.compras, ...c.pagos].map(x => String(x.ref || '')))
       ]);
       inbox = json.movimientos.filter(m => !used.has(String(m.id)));
       const reIds = new Set(inbox.map(m => String(m.id)));
       S.vistos = S.vistos.filter(id => !reIds.has(String(id)));
       save();
-      gsMsg = inbox.length ? `Se trajeron ${inbox.length} movimientos de tu hoja para clasificar.` : 'Todos los movimientos de tu hoja ya están registrados aquí.';
+      gsMsg = inbox.length
+        ? `Se trajeron ${inbox.length} movimientos sin clasificar de tu hoja.`
+        : 'No hay movimientos anteriores pendientes (los descartados no se reviven).';
     } else {
-      inbox = json.movimientos.filter(m => String(m.estado).toLowerCase() === 'pendiente' && !S.vistos.includes(String(m.id)));
+      inbox = json.movimientos.filter(m => String(m.estado).toLowerCase() === 'pendiente' && !S.vistos.includes(String(m.id)) && !S.descartados.includes(String(m.id)));
       gsMsg = inbox.length ? '' : 'Todo al día.';
       await markProcessed();
     }
@@ -2191,6 +2406,7 @@ async function syncSheet(includeProcessed = false) {
 function movementCard(mv) {
   const id = esc(mv.id), income = isIncome(mv);
   const credits = visibleCreditCards();
+  const showCreditOpts = !income && credits.length > 0;
   const defAcc = guessAccId(mv);
   const ch = detectChannel(mv);
   return `<article class="mov ${income ? 'mov-in' : 'mov-out'}">
@@ -2204,19 +2420,21 @@ function movementCard(mv) {
       <label>Concepto<input data-f="nom" value="${esc(mv.concepto)}"></label>
       <label>Fecha<input data-f="fecha" type="date" value="${toDate(mv.fecha)}"></label>
       <label>Cuenta destino<select data-f="acc">${S.accounts.map(a => `<option value="${esc(a.id)}" ${a.id === defAcc ? 'selected' : ''}>${esc(a.bank)}</option>`).join('')}</select></label>
-      ${credits.length ? `<label>Cuotas (si es crédito)<select data-f="n">${[1, 2, 3, 6, 12].map(n => `<option value="${n}" ${n === (+mv.cuotas || 1) ? 'selected' : ''}>${n}</option>`).join('')}</select></label>` : ''}
+      ${showCreditOpts && credits.length > 1 ? `<label>Tarjeta crédito<select data-f="card">${credits.map(({ c, idx }) => `<option value="${idx}" ${idx === S.i ? 'selected' : ''}>${esc(c.nom)}</option>`).join('')}</select></label>` : ''}
+      ${showCreditOpts ? `<label>Cuotas (si es crédito)<select data-f="n">${[1, 2, 3, 6, 12].map(n => `<option value="${n}" ${n === (+mv.cuotas || 1) ? 'selected' : ''}>${n}</option>`).join('')}</select></label>` : ''}
+      ${showCreditOpts ? `<label>Interés (2+ cuotas)<select data-f="tipo"><option value="sin">Sin intereses</option><option value="int">Con intereses</option></select></label>` : ''}
     </div>
     <div class="mov-actions">
       <button type="button" data-a="gs-yape" data-j="${id}">${income ? 'Ingreso' : 'Gasto'} (${esc(ch)})</button>
       <button type="button" data-a="gs-no" data-j="${id}">Descartar</button>
-      ${credits.length ? `<button type="button" data-a="gs-pago" data-j="${id}">Pago a tarjeta</button><button type="button" data-a="gs-compra" data-j="${id}">Compra crédito</button>` : ''}
+      ${showCreditOpts ? `<button type="button" data-a="gs-pago" data-j="${id}">Pago tarjeta (−fondo)</button><button type="button" data-a="gs-compra" data-j="${id}">Compra crédito</button>` : ''}
     </div>
   </article>`;
 }
 function connectionView() {
   return `<details data-k="gs" class="connection" ${ab.gs ? 'open' : ''}>
     <summary>Conexión con Google Sheets ${gs.url ? '(conectado)' : ''}</summary>
-    <p><small>Se guarda solo en este dispositivo. Recibe tus Yapes y alertas de BCP, Interbank, BBVA y Plin.</small></p>
+    <p><small>Se guarda en el almacenamiento local de este navegador. Recibe tus Yapes y alertas de BCP, Interbank, BBVA y Plin.</small></p>
     <label>URL que termina en /exec<input id="gs_url" type="url" autocapitalize="off" value="${esc(gs.url)}"></label>
     <label>Clave secreta<input id="gs_key" type="password" value="${esc(gs.key)}"></label>
     <p class="status">${esc(gsMsg)}</p>
@@ -2244,18 +2462,45 @@ function gsClick(button) {
     try { localStorage.removeItem(GS_KEY); } catch (e) {}
     return draw();
   }
-  if (action === 'gs-del') { S.yape = S.yape.filter(y => String(y.id) !== id); save(); return draw(); }
+  if (action === 'gs-del') {
+    const removed = S.yape.find(y => String(y.id) === id);
+    S.yape = S.yape.filter(y => String(y.id) !== id);
+    if (removed && removed.linkId) {
+      S.cards.forEach(card => {
+        card.pagos = card.pagos.filter(p => p.linkId !== removed.linkId);
+      });
+    }
+    if (!String(id).startsWith('man_') && !String(id).startsWith('cpay_') && !S.descartados.includes(String(id))) {
+      S.descartados.push(String(id));
+    }
+    save();
+    return draw();
+  }
   const mv = inbox.find(m => String(m.id) === id);
   if (!mv) return;
+  if ((action === 'gs-pago' || action === 'gs-compra') && isIncome(mv)) return;
   const card = button.closest('.mov');
-  const field = name => card.querySelector(`[data-f="${name}"]`)?.value || '';
+  const field = name => card.querySelector(`[data-f="${name}"]`)?.value ?? '';
   const monto = toAmount(mv.monto), fecha = field('fecha') || toDate(mv.fecha), nom = field('nom') || 'Movimiento';
   const accId = field('acc') || S.accounts[0].id;
   if (action !== 'gs-no' && !(monto > 0)) { gsMsg = 'Ese movimiento no tiene un monto válido.'; return draw(); }
-  if (action === 'gs-pago' && C()) C().pagos.push({ monto, fecha, note: nom, ref: id });
-  if (action === 'gs-compra' && C()) { const n = +field('n') || 1; C().compras.push({ nom, monto, fecha, tipo: n > 1 ? 'sin' : 'una', n, com: detectChannel(mv), proc: '', ref: id }); }
+
+  const cardIdx = field('card') !== '' ? +field('card') : S.i;
+  const targetCard = S.cards[cardIdx] || C();
+
+  if (action === 'gs-pago' && targetCard) {
+    recordCardPayment(monto, fecha, accId, nom, id, mv.origen, detectChannel(mv), targetCard);
+  }
+  if (action === 'gs-compra' && targetCard) {
+    const n = +field('n') || 1;
+    const tipoCuota = field('tipo') === 'int' ? 'int' : 'sin';
+    targetCard.compras.push({ nom, monto, fecha, tipo: n > 1 ? tipoCuota : 'una', n, com: detectChannel(mv), proc: '', ref: id });
+  }
   if (action === 'gs-yape') {
     S.yape.push({ id, accId, channel: detectChannel(mv), origen: mv.origen, nom, monto, fecha, dir: isIncome(mv) ? 'in' : 'out' });
+  }
+  if (action === 'gs-no' && !S.descartados.includes(String(id))) {
+    S.descartados.push(String(id));
   }
   if (!S.vistos.includes(id)) S.vistos.push(id);
   if (!S.porMarcar.includes(id)) S.porMarcar.push(id);
@@ -2264,7 +2509,7 @@ function gsClick(button) {
   markProcessed().then(redraw);
 }
 
-/* ===== Seguridad: Face ID (WebAuthn) + Credenciales locales ===== */
+/* ===== Seguridad: Face ID (WebAuthn) + Bloqueo local ===== */
 const AUTH_KEY = 'cf_auth';
 let AUTH = { user: '', hash: '', credId: '', autoLock: 15 };
 let unlocked = false;
@@ -2332,7 +2577,7 @@ function renderAuthGate(shake) {
     gate.innerHTML = `<div class="auth-card ${shake ? 'shake' : ''}">
       <div class="auth-logo"><img src="icon.png" alt="" onerror="this.remove()"></div>
       <h2 class="auth-title" style="text-transform:none;letter-spacing:-.03em;color:var(--t);text-align:center;margin:0">Protege CreditFlow</h2>
-      <p class="auth-sub">Crea tus credenciales locales. Nunca salen de tu iPhone ni se suben a GitHub.</p>
+      <p class="auth-sub">Crea un acceso local para bloquear la pantalla de tu app en este dispositivo.</p>
       <form class="auth-form" id="auth-setup-form">
         <label>Usuario<input id="au_user" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" placeholder="Tu usuario" required></label>
         <label>Contraseña o PIN
@@ -2345,7 +2590,7 @@ function renderAuthGate(shake) {
         <button type="submit" class="p wide">Crear acceso y entrar</button>
       </form>
       <p class="auth-msg ${authMsgOk ? 'ok' : ''}" aria-live="polite">${esc(authMsg)}</p>
-      <p class="auth-foot">Cifrado SHA-256 local · Acceso privado</p>
+      <p class="auth-foot">Bloqueo local de pantalla · Datos en este navegador</p>
     </div>`;
   } else {
     gate.innerHTML = `<div class="auth-card ${shake ? 'shake' : ''}">
@@ -2366,8 +2611,8 @@ function renderAuthGate(shake) {
 }
 function securityView() {
   return `<details data-k="sec" class="security" ${ab.sec ? 'open' : ''}>
-    <summary>Seguridad y Face ID ${AUTH.credId ? '(Face ID activo)' : '(solo clave)'}</summary>
-    <p><small>Usuario actual: <b>${esc(AUTH.user || 'Sin configurar')}</b>. Tus credenciales se guardan cifradas solo en este dispositivo.</small></p>
+    <summary>Bloqueo de pantalla y Face ID ${AUTH.credId ? '(Face ID activo)' : '(solo clave)'}</summary>
+    <p><small>Usuario actual: <b>${esc(AUTH.user || 'Sin configurar')}</b>. Solo tu contraseña se guarda en hash (SHA-256) para bloquear la pantalla; tus saldos y movimientos viven en el almacenamiento local del navegador.</small></p>
     <label>Bloqueo automático al salir
       <select id="sec_autolock">
         <option value="0" ${AUTH.autoLock === 0 ? 'selected' : ''}>Al instante</option>
@@ -2426,25 +2671,26 @@ async function authClick(btn) {
   }
 }
 
-/* ===== Helper para registrar pago a tarjeta (y descontar de cuenta opcional) ===== */
-function recordCardPayment(monto, fecha, accId, note) {
-  const c = C();
+/* ===== Helper para registrar pago a tarjeta con vínculo bidireccional a cuenta ===== */
+function recordCardPayment(monto, fecha, accId, note, refId = '', origen = '', channel = '', targetCard = null) {
+  const c = targetCard || C();
   if (!c || !(monto > 0)) return false;
-  c.pagos.push({ monto, fecha: fecha || hoy, note: note || 'Pago a tarjeta' });
-  if (accId) {
-    const acc = S.accounts.find(a => a.id === accId);
-    if (acc) {
-      S.yape.push({
-        id: 'cpay_' + Date.now(),
-        accId: acc.id,
-        channel: acc.bank,
-        origen: 'Pago tarjeta',
-        nom: 'Pago ' + c.nom + (note ? ' · ' + note : ''),
-        monto,
-        fecha: fecha || hoy,
-        dir: 'out'
-      });
-    }
+  const acc = accId ? S.accounts.find(a => a.id === accId) : null;
+  const linkId = acc ? ('cpay_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5)) : '';
+  c.pagos.push({ monto, fecha: fecha || hoy, note: note || 'Pago a tarjeta', ref: refId || '', linkId });
+  if (acc) {
+    S.yape.push({
+      id: refId || linkId,
+      linkId,
+      cardId: c.id,
+      accId: acc.id,
+      channel: channel || acc.bank,
+      origen: origen || 'Pago tarjeta',
+      nom: 'Pago ' + c.nom + (note ? ' · ' + note : ''),
+      monto,
+      fecha: fecha || hoy,
+      dir: 'out'
+    });
   }
   return true;
 }
@@ -2481,7 +2727,7 @@ document.addEventListener('submit', async e => {
     const accId = $('pacc')?.value || '';
     if (!recordCardPayment(monto, fecha, accId, 'Abono a tarjeta')) return;
     openQPay = -1;
-    payMsg = `✓ Abono de ${M(monto)} registrado y descontado de tu deuda.`;
+    payMsg = `✓ Abono de ${M(monto)} registrado${accId ? ' y descontado de tu cuenta' : ''}.`;
     save(); draw(); return;
   }
   if (id === 'qpay-form') {
