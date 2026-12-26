@@ -231,7 +231,7 @@ h1 { font-size: 20px; font-weight: 800; letter-spacing: -.03em; margin: 0; line-
 }
 .icon-btn svg { width: 18px; height: 18px; }
 
-/* ===== Dock Inferior Nativo iOS (4 pestañas) ===== */
+/* ===== Dock Inferior Nativo iOS ===== */
 nav {
   position: fixed;
   left: 50%;
@@ -342,7 +342,7 @@ button.on, .p {
 .seg button.on { color: #fff; }
 #cuo[hidden] { display: none; }
 
-/* ===== Tarjetas Redondeadas Metálicas (Estilo BBVA Start) ===== */
+/* ===== Tarjetas Redondeadas Metálicas ===== */
 .card, button.card {
   position: relative;
   display: block;
@@ -366,7 +366,6 @@ button.on, .p {
   background: linear-gradient(118deg, rgba(255, 255, 255, .20) 0%, transparent 36%, transparent 66%, rgba(255, 255, 255, .07) 100%);
   pointer-events: none;
 }
-/* Temas de tarjetas por banco / propósito */
 .theme-income {
   background:
     radial-gradient(circle at 88% 14%, rgba(54, 214, 157, .48), transparent 45%),
@@ -431,9 +430,7 @@ button.on, .p {
 .card-name {
   display: block; font-size: 15px; font-weight: 800; letter-spacing: .01em; opacity: .98;
 }
-.card-tags {
-  position: relative; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px;
-}
+.card-tags { position: relative; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
 .card-tag {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 3px 9px; border-radius: 999px;
@@ -442,9 +439,7 @@ button.on, .p {
   font-size: 11px; font-weight: 700; color: #fff;
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
 }
-.card-tag .dot {
-  width: 6px; height: 6px; border-radius: 50%; background: #5ef2df;
-}
+.card-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: #5ef2df; }
 .card b {
   position: relative; font-size: 36px; font-weight: 800;
   letter-spacing: -.03em; display: block; margin: 2px 0 2px; color: #fff;
@@ -457,9 +452,7 @@ button.on, .p {
   color: #fff; font-size: 12px; font-weight: 700;
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
 }
-.card-stats {
-  position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px;
-}
+.card-stats { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
 .card-stat {
   background: rgba(255, 255, 255, .12);
   border: 1px solid rgba(255, 255, 255, .16);
@@ -478,14 +471,10 @@ button.on, .p {
   border-top: 1px solid rgba(255, 255, 255, .15);
   font-size: 12px; font-weight: 600; opacity: .90;
 }
-.card.is-selected {
-  box-shadow: 0 0 0 2.5px var(--cyan), var(--card-shadow);
-}
+.card.is-selected { box-shadow: 0 0 0 2.5px var(--cyan), var(--card-shadow); }
 
-/* Viñetas/Píldoras de fondos rápidos en Inicio */
-.funds-strip {
-  display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none;
-}
+/* Viñetas rápidas de fondos */
+.funds-strip { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; }
 .funds-strip::-webkit-scrollbar { display: none; }
 .fund-chip {
   flex: 0 0 auto; min-width: 142px; text-align: left;
@@ -496,17 +485,13 @@ button.on, .p {
 .fund-chip strong { display: block; font-size: 16px; font-weight: 800; margin-top: 2px; color: var(--t); }
 .fund-chip span { display: block; font-size: 11px; color: var(--g); font-weight: 600; margin-top: 2px; }
 
-/* Selector rápido de bancos al agregar cuenta */
-.bank-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 8px 0 12px;
-}
+/* Selector de bancos */
+.bank-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 8px 0 12px; }
 .bank-opt {
   padding: 10px 6px; font-size: 12.5px; font-weight: 700; border-radius: 13px;
   background: var(--s2); border: 1.5px solid var(--l); color: var(--t); text-align: center;
 }
-.bank-opt.on {
-  background: var(--a-soft); border-color: var(--a); color: var(--a); box-shadow: none;
-}
+.bank-opt.on { background: var(--a-soft); border-color: var(--a); color: var(--a); box-shadow: none; }
 .add-card-slot {
   width: 100%; max-width: 480px; margin: 4px auto 14px; display: flex;
   align-items: center; justify-content: center; gap: 10px;
@@ -540,6 +525,9 @@ button.on, .p {
 .mini-del {
   padding: 3px 8px; margin-top: 3px; font-size: 11px; border-radius: 8px;
   background: var(--s2); border: 1px solid var(--l); color: var(--m);
+}
+.ok-note {
+  color: var(--g); font-size: 13px; font-weight: 700; margin: 6px 0 0;
 }
 
 /* ===== Grid, Cajas, Detalles y Tablas ===== */
@@ -671,10 +659,10 @@ tr:last-child td { border-bottom: 0; }
         </div>
       </div>
       <div class="top-tools">
-        <button class="icon-btn" data-a="auth-lock" aria-label="Bloquear app" title="Bloquear">
+        <button type="button" class="icon-btn" data-a="auth-lock" aria-label="Bloquear app" title="Bloquear">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
         </button>
-        <button id="th" class="icon-btn" aria-label="Cambiar tema" title="Claro / oscuro">
+        <button type="button" id="th" class="icon-btn" aria-label="Cambiar tema" title="Claro / oscuro">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
         </button>
       </div>
@@ -737,6 +725,7 @@ let showAddCardForm = false;
 let selectedItem = 'acc:yape_bcp';
 let addDraft = { kind: 'debit', bank: 'Interbank', theme: 'interbank', name: '', balance: '', linkTo: '', linea: 1000, corte: 20, pago: 16 };
 let delAccConfirm = '';
+let accMsg = '';
 
 try {
   const x = localStorage.getItem('cf');
@@ -768,14 +757,12 @@ const C = () => S.cards[S.i] || S.cards[0];
 const MF = (mon, x) => (mon || 'S/') + ' ' + Number(x || 0).toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const M = x => MF(C().moneda || 'S/', x);
 
-/* Mostrar una tarjeta de crédito en la vista Tarjetas solo si el usuario la agregó o ya la usa */
 function visibleCreditCards() {
   return S.cards
     .map((c, idx) => ({ c, idx }))
     .filter(({ c }) => c.estado !== 'Hipotético' || c.compras.length > 0 || c.pagos.length > 0 || c.addedByUser);
 }
 
-/* Cálculos de fondos por cuenta de débito/billetera */
 function accountStats(acc, monthPrefix) {
   const all = S.yape.filter(y => (y.accId || 'yape_bcp') === acc.id);
   const allIn = sum(all.filter(y => y.dir === 'in'));
@@ -790,7 +777,7 @@ function totalFunds() {
   return Math.round(S.accounts.reduce((t, a) => t + accountStats(a).balance, 0) * 100) / 100;
 }
 
-/* ===== Lógica de tarjetas de crédito (intacta) ===== */
+/* ===== Lógica de tarjetas de crédito ===== */
 function cutFor(c, s) {
   const d = D(s);
   let k = md(d.getFullYear(), d.getMonth(), c.corte);
@@ -917,8 +904,8 @@ const V = {
       .sort((a, b) => (b.fecha + String(b.id)).localeCompare(a.fecha + String(a.id)));
 
     const syncBtn = gs.url
-      ? `<button class="glass-btn" data-a="gs-sync">${gsBusy ? 'Sincronizando…' : 'Sincronizar'}</button>`
-      : `<button class="glass-btn" data-a="go-sheets">Conectar Sheets</button>`;
+      ? `<button type="button" class="glass-btn" data-a="gs-sync">${gsBusy ? 'Sincronizando…' : 'Sincronizar'}</button>`
+      : `<button type="button" class="glass-btn" data-a="go-sheets">Conectar Sheets</button>`;
 
     const quickForm = showManualForm ? `<form class="box" id="manual-mov-form" style="margin:12px 0">
       <div class="row" style="margin-bottom:8px">
@@ -961,7 +948,7 @@ const V = {
         </div>
         <div class="card-actions-top">
           ${syncBtn}
-          <button class="glass-btn" data-a="toggle-manual">+ Nuevo</button>
+          <button type="button" class="glass-btn" data-a="toggle-manual">+ Nuevo</button>
         </div>
       </div>
       <b>${MF('S/', ingMes)}</b>
@@ -994,7 +981,7 @@ const V = {
     ${inbox.length ? `<section class="tray">
       <div class="row">
         <h2 style="margin:14px 0 6px">Por revisar de Sheets (${inbox.length})</h2>
-        <button class="pill-btn" data-a="gs-sync">Actualizar</button>
+        <button type="button" class="pill-btn" data-a="gs-sync">Actualizar</button>
       </div>
       ${inbox.map(movementCard).join('')}
     </section>` : ''}
@@ -1003,9 +990,9 @@ const V = {
       <h2 style="margin:0">Movimientos del mes (${filtered.length})</h2>
     </div>
     <div class="seg">
-      <button class="${movFilter === 'all' ? 'on' : ''}" data-a="mfilter" data-j="all">Todos</button>
-      <button class="${movFilter === 'in' ? 'on' : ''}" data-a="mfilter" data-j="in">Ingresos</button>
-      <button class="${movFilter === 'out' ? 'on' : ''}" data-a="mfilter" data-j="out">Egresos</button>
+      <button type="button" class="${movFilter === 'all' ? 'on' : ''}" data-a="mfilter" data-j="all">Todos</button>
+      <button type="button" class="${movFilter === 'in' ? 'on' : ''}" data-a="mfilter" data-j="in">Ingresos</button>
+      <button type="button" class="${movFilter === 'out' ? 'on' : ''}" data-a="mfilter" data-j="out">Egresos</button>
     </div>
     ${filtered.length ? filtered.map(y => `<div class="mov-item">
       <div class="mov-left">
@@ -1019,7 +1006,10 @@ const V = {
         <strong class="${y.dir === 'in' ? 'in' : 'out'}">${y.dir === 'in' ? '+' : '−'} ${MF('S/', y.monto)}</strong>
         <button type="button" class="mini-del" data-a="gs-del" data-j="${esc(y.id)}">Quitar</button>
       </div>
-    </div>`).join('') : '<div class="box"><small>Aún no hay movimientos registrados en este filtro. Sincroniza tus Yapes o toca <b>+ Nuevo</b> arriba.</small></div>'}`;
+    </div>`).join('') : `<div class="box">
+      <small>No hay movimientos en este filtro. Toca <b>+ Nuevo</b> para registrar uno manual${gs.url ? ' o recupera tus Yapes ya procesados desde Google Sheets.' : '.'}</small>
+      ${gs.url && !inbox.length ? `<p style="margin:10px 0 0"><button type="button" class="pill-btn" data-a="gs-reimport">Traer anteriores de Sheets</button></p>` : ''}
+    </div>`}`;
   },
 
   Tarjetas() {
@@ -1082,19 +1072,18 @@ const V = {
         editorHTML = `<details data-k="ed_acc" open style="--c:var(--co)">
           <summary>Configurar ${esc(acc.bank)} · ${esc(acc.name)}</summary>
           <p><small>${esc(acc.note || 'Cuenta de fondos independiente. Puedes ajustar el saldo real cuando quieras.')}</small></p>
-          <div class="grid">
-            <label>Nombre de la cuenta<input id="ea_name" type="text" value="${esc(acc.name)}" data-acc="${esc(acc.id)}"></label>
-            <label>Vínculos (separados por coma)<input id="ea_links" type="text" value="${esc((acc.linked || []).join(', '))}" placeholder="Yape, BCP" data-acc="${esc(acc.id)}"></label>
-          </div>
-          <form id="set-bal-form" data-acc="${esc(acc.id)}" style="margin-top:10px">
-            <label>Ajustar fondos actuales exactos (S/)
-              <div class="row" style="flex-wrap:nowrap">
-                <input id="ea_target" type="number" inputmode="decimal" step="0.01" value="${st.balance.toFixed(2)}" required>
-                <button type="submit" class="p" style="white-space:nowrap">Fijar saldo</button>
-              </div>
-            </label>
+          <form id="edit-acc-form" data-acc="${esc(acc.id)}">
+            <div class="grid">
+              <label>Nombre de la cuenta<input id="ea_name" type="text" value="${esc(acc.name)}" required></label>
+              <label>Vínculos (separados por coma)<input id="ea_links" type="text" value="${esc((acc.linked || []).join(', '))}" placeholder="Yape, BCP"></label>
+              <label>Fondos actuales exactos (S/)<input id="ea_target" type="number" inputmode="decimal" step="0.01" value="${st.balance.toFixed(2)}" required></label>
+            </div>
+            ${accMsg ? `<p class="ok-note">${esc(accMsg)}</p>` : ''}
+            <p class="row" style="margin-bottom:0">
+              <button type="submit" class="p">Guardar cambios</button>
+              ${acc.id !== 'yape_bcp' ? `<button type="button" class="btn-danger" data-a="del-acc" data-j="${esc(acc.id)}">${delAccConfirm === acc.id ? 'Toca otra vez para quitar' : 'Quitar cuenta'}</button>` : ''}
+            </p>
           </form>
-          ${acc.id !== 'yape_bcp' ? `<p style="margin-bottom:0"><button type="button" class="btn-danger" data-a="del-acc" data-j="${esc(acc.id)}">${delAccConfirm === acc.id ? 'Toca otra vez para quitar esta cuenta' : 'Quitar cuenta'}</button></p>` : ''}
         </details>`;
       }
     } else if (selectedItem.startsWith('card:')) {
@@ -1107,7 +1096,7 @@ const V = {
           <summary>Configurar tarjeta ${esc(c.nom)}</summary>
           <div class="grid">${g([['nom', 'Nombre de la tarjeta', 'text'], ['linea', 'Línea de crédito', 'number'], ['corte', 'Día de corte', 'number'], ['pago', 'Día límite de pago', 'number']])}</div>
           <details data-k="av" ${ab.av ? 'open' : ''}><summary>Opciones avanzadas</summary><div class="grid">${g([['banco', 'Banco', 'text'], ['act', 'Activación', 'date'], ['desfase', 'Cortes de espera para la 1.ª cuota', 'number'], ['tea', 'TEA % (0 = sin dato)', 'number'], ['memb', 'Membresía anual', 'number'], ['seguro', 'Seguros y comisiones al mes', 'number'], ['presu', 'Tu presupuesto mensual', 'number'], ['moneda', 'Símbolo de moneda', 'text'], ['notas', 'Condiciones especiales', 'text']])}<label>Compra el mismo día del corte<select id="c_incl"><option value="1">Entra en ese corte</option><option value="" ${c.incl ? '' : 'selected'}>Pasa al siguiente</option></select></label></div>
-          <p class="row"><button class="btn-danger" data-a="clr">${borrar ? 'Toca otra vez para borrar' : 'Borrar compras y pagos'}</button></p></details>
+          <p class="row"><button type="button" class="btn-danger" data-a="clr">${borrar ? 'Toca otra vez para borrar' : 'Borrar compras y pagos'}</button></p></details>
         </details>`;
       }
     }
@@ -1136,7 +1125,7 @@ const V = {
     const c = C(), d = data();
     const p = sim || { nom: '', monto: 300, fecha: hoy, tipo: 'sin', n: 3, com: '', proc: '' };
     const det = (k, t, h) => `<details data-k="${k}" ${ab[k] ? 'open' : ''}><summary>${t}</summary>${h}</details>`;
-    const del = (a, j, t) => `<div class="box row" style="margin:6px 0"><span>${t}</span><button data-a="${a}" data-j="${j}">Quitar</button></div>`;
+    const del = (a, j, t) => `<div class="box row" style="margin:6px 0"><span>${t}</span><button type="button" data-a="${a}" data-j="${j}">Quitar</button></div>`;
     return `${S.cards.length > 1 ? `<p><label>Tarjeta para simular<select id="sel">${S.cards.map((x, i) => `<option value="${i}" ${i == S.i ? 'selected' : ''}>${esc(x.nom)}</option>`).join('')}</select></label></p>` : ''}
     ${creditCardHTML(c, S.i, false, false)}
     <div class="grid">${box('Te toca pagar', M(d.toca)) + box('Antes del', d.next ? F(d.next.vence) : 'Nada pendiente') + box('Deuda total', M(d.deuda))}</div>
@@ -1144,14 +1133,14 @@ const V = {
 
     <h2>Simular compra en cuotas</h2>
     <label class="big">¿Cuánto cuesta? (${esc(c.moneda)})<input id="monto" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(p.monto)}"></label>
-    <h2>¿Cómo la vas a pagar?</h2><input type="hidden" id="tipo" value="${p.tipo}"><div class="seg"><button data-a="op" data-j="una">De una sola vez</button><button data-a="op" data-j="sin">En cuotas</button></div>
-    <div id="cuo"><h2>¿En cuántas cuotas?</h2><div class="seg">${[2, 3, 6, 12].map(n => `<button data-a="cu" data-j="${n}">${n}</button>`).join('')}<input id="n" type="number" min="1" max="36" value="${p.n}" aria-label="Otro número de cuotas"></div><div class="seg"><button data-a="op" data-j="sin">Sin intereses</button><button data-a="op" data-j="int">Con intereses</button></div></div>
+    <h2>¿Cómo la vas a pagar?</h2><input type="hidden" id="tipo" value="${p.tipo}"><div class="seg"><button type="button" data-a="op" data-j="una">De una sola vez</button><button type="button" data-a="op" data-j="sin">En cuotas</button></div>
+    <div id="cuo"><h2>¿En cuántas cuotas?</h2><div class="seg">${[2, 3, 6, 12].map(n => `<button type="button" data-a="cu" data-j="${n}">${n}</button>`).join('')}<input id="n" type="number" min="1" max="36" value="${p.n}" aria-label="Otro número de cuotas"></div><div class="seg"><button type="button" data-a="op" data-j="sin">Sin intereses</button><button type="button" data-a="op" data-j="int">Con intereses</button></div></div>
     <h2>Desliza para elegir el día</h2><p class="row"><span><i class="k" style="--c:var(--a)"></i>Compra</span><span><i class="k" style="--c:var(--co)"></i>Corte</span><span><i class="k" style="--c:var(--pa)"></i>Pago</span></p><div class="fw"><div class="fl" id="fl"></div></div><div id="mini"></div><p>${inp('fecha', 'O elige la fecha aquí', 'date', p.fecha)}</p><div id="res"></div>
     <details data-k="opc" ${ab.opc ? 'open' : ''}><summary>Añadir nombre o comercio (opcional)</summary><div class="grid">${inp('nom', 'Producto', 'text', p.nom) + inp('com', 'Comercio', 'text', p.com) + inp('proc', 'Fecha de procesamiento', 'date', p.proc)}</div></details>
 
     <h2>Registrar pago a tarjeta</h2>
     <div class="grid">${inp('pm', '¿Cuánto pagaste?', 'number', d.toca || '', 'min="0" step="0.01"') + inp('pf', 'Fecha', 'date', hoy)}</div>
-    <p><button class="p wide" data-a="pay">Guardar pago</button></p>
+    <p><button type="button" class="p wide" data-a="pay">Guardar pago</button></p>
     ${d.pend.length ? det('pen', 'Cuotas pendientes', table(d.pend)) : ''}
     ${det('com', 'Mis compras', c.compras.map((x, j) => del('del', j, `${esc(x.nom)}, ${M(+x.monto)}<br><small>${F(x.fecha)}</small>`)).join('') || '<p>Guarda una compra desde el simulador de arriba.</p>')}
     ${det('pag', 'Mis pagos', c.pagos.map((x, j) => del('dp', j, `${F(x.fecha)}: ${M(+x.monto)}`)).join('') || '<p>Sin pagos todavía.</p>')}
@@ -1169,7 +1158,7 @@ const V = {
       add(iso(x), 'var(--m)', 'Corte y facturación', M(sum(d.q.filter(q => q.corte == iso(x)))));
     }
     d.q.forEach(x => add(x.vence, x.saldo <= 0 ? 'var(--g)' : x.vence < hoy ? 'var(--r)' : 'var(--w)', `Vence ${esc(x.nom)} ${x.j}/${x.n}`, `${M(x.monto)}. ${x.saldo <= 0 ? 'Pagada' : 'Falta ' + M(x.saldo)}. Facturada el ${F(x.corte)}.`));
-    return `<div class="row">${[6, 12].map(n => `<button data-a="meses" data-j="${n}" class="${meses == n ? 'on' : ''}">${n} meses</button>`).join('')}</div><p><small>Azul compra, gris corte, naranja pendiente, verde pagado, rojo vencido.</small></p>` + e.sort((a, b) => a.f.localeCompare(b.f)).map((x, i, a) => (i == 0 || a[i - 1].f.slice(0, 7) != x.f.slice(0, 7) ? `<h2>${D(x.f).toLocaleDateString('es-PE', { month: 'long', year: 'numeric' })}</h2>` : '') + `<details style="--c:${x.col}"><summary>${F(x.f)}: ${x.t}</summary>${x.info}</details>`).join('');
+    return `<div class="row">${[6, 12].map(n => `<button type="button" data-a="meses" data-j="${n}" class="${meses == n ? 'on' : ''}">${n} meses</button>`).join('')}</div><p><small>Azul compra, gris corte, naranja pendiente, verde pagado, rojo vencido.</small></p>` + e.sort((a, b) => a.f.localeCompare(b.f)).map((x, i, a) => (i == 0 || a[i - 1].f.slice(0, 7) != x.f.slice(0, 7) ? `<h2>${D(x.f).toLocaleDateString('es-PE', { month: 'long', year: 'numeric' })}</h2>` : '') + `<details style="--c:${x.col}"><summary>${F(x.f)}: ${x.t}</summary>${x.info}</details>`).join('');
   },
 
   Ajustes() {
@@ -1196,7 +1185,7 @@ function initFlow() {
   const N = Math.max(760, days(base0, f) + 90);
   el.innerHTML = Array.from({ length: N }, (_, i) => {
     const d = at(i), is = x => iso(md(d.getFullYear(), d.getMonth(), x)) == iso(d), k = is(c.corte) ? 'co' : is(c.pago) ? 'pa' : '';
-    return `<button class="dy ${k}" data-a="day" data-j="${i}"><small>${d.toLocaleDateString('es-PE', { month: 'short' })}</small><b>${d.getDate()}</b><small>${k == 'co' ? 'Corte' : k == 'pa' ? 'Pago' : '&nbsp;'}</small></button>`;
+    return `<button type="button" class="dy ${k}" data-a="day" data-j="${i}"><small>${d.toLocaleDateString('es-PE', { month: 'short' })}</small><b>${d.getDate()}</b><small>${k == 'co' ? 'Corte' : k == 'pa' ? 'Pago' : '&nbsp;'}</small></button>`;
   }).join('');
   sel = days(base0, f);
   el.scrollLeft = sel * W;
@@ -1218,10 +1207,10 @@ let Q = [], off = 0;
 function cal() {
   if (!sim || !$('mini')) return;
   const c = C(), s = D(sim.fecha), m = new Date(s.getFullYear(), s.getMonth() + off, 1), y = m.getFullYear(), mm = m.getMonth();
-  $('mini').innerHTML = `<div class="box mc"><div class="row"><button data-a="cm" data-j="-1" aria-label="Mes anterior">‹</button><b>${m.toLocaleDateString('es-PE', { month: 'long', year: 'numeric' })}</b><button data-a="cm" data-j="1" aria-label="Mes siguiente">›</button></div><div class="cal">${['lu', 'ma', 'mi', 'ju', 'vi', 'sá', 'do'].map(x => `<small>${x}</small>`).join('')}${'<span></span>'.repeat((m.getDay() + 6) % 7)}${Array.from({ length: new Date(y, mm + 1, 0).getDate() }, (_, i) => {
+  $('mini').innerHTML = `<div class="box mc"><div class="row"><button type="button" data-a="cm" data-j="-1" aria-label="Mes anterior">‹</button><b>${m.toLocaleDateString('es-PE', { month: 'long', year: 'numeric' })}</b><button type="button" data-a="cm" data-j="1" aria-label="Mes siguiente">›</button></div><div class="cal">${['lu', 'ma', 'mi', 'ju', 'vi', 'sá', 'do'].map(x => `<small>${x}</small>`).join('')}${'<span></span>'.repeat((m.getDay() + 6) % 7)}${Array.from({ length: new Date(y, mm + 1, 0).getDate() }, (_, i) => {
     const f = iso(new Date(y, mm, i + 1)), v = Q.find(x => x.vence == f), k = Q.find(x => x.corte == f), is = d => iso(md(y, mm, d)) == f;
     const [cl, t] = f == sim.fecha ? ['on', 'Compra'] : v ? ['pa', 'Pago ' + v.j] : k ? ['co', 'Corte ' + k.j] : is(c.corte) ? ['co', 'Corte'] : is(c.pago) ? ['pa', 'Pago'] : ['', ''];
-    return `<button class="${cl}" data-a="cd" data-j="${f}">${i + 1}<small>${t || '&nbsp;'}</small></button>`;
+    return `<button type="button" class="${cl}" data-a="cd" data-j="${f}">${i + 1}<small>${t || '&nbsp;'}</small></button>`;
   }).join('')}</div></div>`;
 }
 function mark() { const el = $('fl'); if (!el) return; const a = el.children; el.querySelector('.on')?.classList.remove('on'); a[sel]?.classList.add('on'); }
@@ -1242,7 +1231,7 @@ function upd() {
 <details data-k="cmp" ${ab.cmp ? 'open' : ''}><summary>Comparar formas de pago</summary><div class="tw"><table><tr><th>Opción</th><th>1.ª cuota</th><th>Total</th></tr>${[['Una cuota', 'una'], ['Sin intereses', 'sin'], ['Con intereses', 'int']].map(([t, tipo]) => {
     if (tipo == 'int' && !(+c.tea > 0)) return `<tr><td>${t}</td><td colspan=2>Falta la TEA en Tarjeta</td></tr>`;
     const r = plan(c, { ...p, tipo }); return `<tr><td>${t}</td><td>${M(r[0].monto)}</td><td>${M(sum(r))}</td></tr>`;
-  }).join('')}</table></div></details><p><button class="p wide" data-a="add">Guardar esta compra</button></p>`;
+  }).join('')}</table></div></details><p><button type="button" class="p wide" data-a="add">Guardar esta compra</button></p>`;
 }
 
 /* ===== Navegación ===== */
@@ -1255,7 +1244,7 @@ const NAV_ICONS = {
 function drawNav() {
   const count = k => k == 'Ingresos' && inbox.length ? `<span class="badge">${inbox.length}</span>` : '';
   $('nav').innerHTML = ['Ingresos', 'Tarjetas', 'Cuotas', 'Ajustes']
-    .map(k => `<button data-a="tab" data-j="${k}" class="${k == tab ? 'on' : ''}">${NAV_ICONS[k]}<span>${k}</span>${count(k)}</button>`)
+    .map(k => `<button type="button" data-a="tab" data-j="${k}" class="${k == tab ? 'on' : ''}">${NAV_ICONS[k]}<span>${k}</span>${count(k)}</button>`)
     .join('');
 }
 function draw() {
@@ -1266,10 +1255,10 @@ function draw() {
   if (tab == 'Cuotas') { sync(); initFlow(); }
 }
 
-/* ===== Eventos ===== */
+/* ===== Eventos (corregido: nunca bloquea botones submit de formularios) ===== */
 document.addEventListener('click', e => {
   const b = e.target.closest('button');
-  if (!b) return;
+  if (!b || b.type === 'submit') return;
   const a = b.dataset.a, j = b.dataset.j, c = C();
   if (a && a.startsWith('auth-')) { authClick(b); return; }
   if (a && a.startsWith('gs-')) { gsClick(b); return; }
@@ -1280,7 +1269,7 @@ document.addEventListener('click', e => {
     try { localStorage.setItem('cf_theme', next); } catch (err) {}
     return;
   }
-  if (!unlocked) return;
+  if (!unlocked || !a) return;
   if (a == 'op' || a == 'cu') { if (a == 'op') $('tipo').value = j; else $('n').value = j; sync(); upd(); return; }
   if (a == 'cm') { off += +j; cal(); return; }
   if (a == 'cd') {
@@ -1292,11 +1281,11 @@ document.addEventListener('click', e => {
   if (a == 'day') { if (+$('fl').dataset.m > 4) { $('fl').dataset.m = 0; return; } $('fl').scrollTo({ left: +j * W, behavior: 'smooth' }); return; }
   if (a == 'go-sheets') { tab = 'Ajustes'; ab.gs = true; draw(); return; }
   if (a == 'toggle-manual') { showManualForm = !showManualForm; draw(); return; }
-  if (a == 'toggle-add-card') { showAddCardForm = !showAddCardForm; draw(); return; }
+  if (a == 'toggle-add-card') { showAddCardForm = !showAddCardForm; accMsg = ''; draw(); return; }
   if (a == 'mfilter') { movFilter = j; draw(); return; }
-  if (a == 'jump-acc') { tab = 'Tarjetas'; selectedItem = j; showAddCardForm = false; draw(); return; }
-  if (a == 'jump-add') { tab = 'Tarjetas'; showAddCardForm = true; draw(); return; }
-  if (a == 'pick-item') { selectedItem = j; delAccConfirm = ''; draw(); return; }
+  if (a == 'jump-acc') { tab = 'Tarjetas'; selectedItem = j; showAddCardForm = false; accMsg = ''; draw(); return; }
+  if (a == 'jump-add') { tab = 'Tarjetas'; showAddCardForm = true; accMsg = ''; draw(); return; }
+  if (a == 'pick-item') { selectedItem = j; delAccConfirm = ''; accMsg = ''; draw(); return; }
   if (a == 'draft-kind') { addDraft.kind = j; draw(); return; }
   if (a == 'draft-bank') { const [bk, th] = j.split('|'); addDraft.bank = bk; addDraft.theme = th; draw(); return; }
   if (a == 'del-acc') {
@@ -1304,9 +1293,10 @@ document.addEventListener('click', e => {
     S.accounts = S.accounts.filter(x => x.id !== j);
     selectedItem = 'acc:' + S.accounts[0].id;
     delAccConfirm = '';
+    accMsg = '';
     save(); return draw();
   }
-  if (a == 'tab') { tab = j; borrar = 0; resetAuthConfirm = 0; delAccConfirm = ''; }
+  if (a == 'tab') { tab = j; borrar = 0; resetAuthConfirm = 0; delAccConfirm = ''; accMsg = ''; }
   if (a == 'add') { c.compras.push(sim); sim = null; ab.com = true; }
   if (a == 'del') c.compras.splice(j, 1);
   if (a == 'dp') c.pagos.splice(j, 1);
@@ -1340,16 +1330,6 @@ document.addEventListener('change', e => {
     AUTH.autoLock = Number(t.value); saveAuth(); secMsg = 'Preferencia de bloqueo guardada.'; return draw();
   }
   if (!unlocked) return;
-  if (t.id === 'ea_name' || t.id === 'ea_links') {
-    const acc = S.accounts.find(a => a.id === t.dataset.acc);
-    if (!acc) return;
-    if (t.id === 'ea_name' && t.value.trim()) acc.name = t.value.trim();
-    if (t.id === 'ea_links') {
-      acc.linked = t.value.split(',').map(s => s.trim()).filter(Boolean);
-      if (acc.linked.length > 1) acc.bank = acc.linked.join(' · ');
-    }
-    save(); return draw();
-  }
   if (t.id == 'sel') { S.i = +t.value; sim = null; }
   else if (t.id.startsWith('c_')) {
     const k = t.id.slice(2), c = C();
@@ -1363,7 +1343,7 @@ document.addEventListener('change', e => {
   draw();
 });
 
-/* ===== Conexión con Google Sheets y bandeja de Yape (intacta) ===== */
+/* ===== Conexión con Google Sheets y bandeja de Yape ===== */
 const GS_KEY = 'cf_gs';
 let gs = { url: '', key: '' };
 let inbox = [];
@@ -1416,16 +1396,30 @@ async function markProcessed() {
     }
   }
 }
-async function syncSheet() {
+async function syncSheet(includeProcessed = false) {
   if (!unlocked || !gs.url || gsBusy) return;
-  gsBusy = true; gsMsg = 'Sincronizando…'; redraw();
+  gsBusy = true;
+  gsMsg = includeProcessed ? 'Trayendo movimientos anteriores de Sheets…' : 'Sincronizando…';
+  redraw();
   try {
     const url = gs.url + '?clave=' + encodeURIComponent(gs.key);
     const json = await (await fetch(url)).json();
     if (!json.ok) throw new Error(json.error || 'Clave incorrecta');
-    inbox = json.movimientos.filter(m => String(m.estado).toLowerCase() === 'pendiente' && !S.vistos.includes(String(m.id)));
-    gsMsg = inbox.length ? '' : 'Todo al día.';
-    await markProcessed();
+    if (includeProcessed) {
+      const used = new Set([
+        ...S.yape.map(y => String(y.id)),
+        ...S.cards.flatMap(c => [...c.compras, ...c.pagos].map(x => String(x.ref || '')))
+      ]);
+      inbox = json.movimientos.filter(m => !used.has(String(m.id)));
+      const reIds = new Set(inbox.map(m => String(m.id)));
+      S.vistos = S.vistos.filter(id => !reIds.has(String(id)));
+      save();
+      gsMsg = inbox.length ? `Se trajeron ${inbox.length} movimientos de tu hoja para clasificar.` : 'Todos los movimientos de tu hoja ya están registrados aquí.';
+    } else {
+      inbox = json.movimientos.filter(m => String(m.estado).toLowerCase() === 'pendiente' && !S.vistos.includes(String(m.id)));
+      gsMsg = inbox.length ? '' : 'Todo al día.';
+      await markProcessed();
+    }
   } catch (e) {
     gsMsg = 'No se pudo sincronizar. Revisa tu internet, la URL y la clave.';
   }
@@ -1448,9 +1442,9 @@ function movementCard(mv) {
       ${credits.length ? `<label>Cuotas (si es crédito)<select data-f="n">${[1, 2, 3, 6, 12].map(n => `<option value="${n}" ${n === (+mv.cuotas || 1) ? 'selected' : ''}>${n}</option>`).join('')}</select></label>` : ''}
     </div>
     <div class="mov-actions">
-      <button data-a="gs-yape" data-j="${id}">${income ? 'Ingreso' : 'Gasto'} (Yape/BCP)</button>
-      <button data-a="gs-no" data-j="${id}">Descartar</button>
-      ${credits.length ? `<button data-a="gs-pago" data-j="${id}">Pago a tarjeta</button><button data-a="gs-compra" data-j="${id}">Compra crédito</button>` : ''}
+      <button type="button" data-a="gs-yape" data-j="${id}">${income ? 'Ingreso' : 'Gasto'} (Yape/BCP)</button>
+      <button type="button" data-a="gs-no" data-j="${id}">Descartar</button>
+      ${credits.length ? `<button type="button" data-a="gs-pago" data-j="${id}">Pago a tarjeta</button><button type="button" data-a="gs-compra" data-j="${id}">Compra crédito</button>` : ''}
     </div>
   </article>`;
 }
@@ -1461,19 +1455,24 @@ function connectionView() {
     <label>URL que termina en /exec<input id="gs_url" type="url" autocapitalize="off" value="${esc(gs.url)}"></label>
     <label>Clave secreta<input id="gs_key" type="password" value="${esc(gs.key)}"></label>
     <p class="status">${esc(gsMsg)}</p>
-    <div class="row"><button class="p" data-a="gs-save">Guardar y probar</button><button data-a="gs-clear">Olvidar conexión</button></div>
+    <div class="row">
+      <button type="button" class="p" data-a="gs-save">Guardar y probar</button>
+      ${gs.url ? '<button type="button" data-a="gs-reimport">Traer anteriores</button>' : ''}
+      <button type="button" data-a="gs-clear">Olvidar conexión</button>
+    </div>
   </details>`;
 }
 function gsClick(button) {
   const action = button.dataset.a, id = button.dataset.j;
-  if (action === 'gs-sync') return syncSheet();
+  if (action === 'gs-sync') return syncSheet(false);
+  if (action === 'gs-reimport') { tab = 'Ingresos'; return syncSheet(true); }
   if (action === 'gs-save') {
     const url = $('gs_url').value.trim(), key = $('gs_key').value.trim();
     if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url) || !key) { gsMsg = 'Pega la URL completa (termina en /exec) y tu clave.'; return draw(); }
     gs = { url, key };
     try { localStorage.setItem(GS_KEY, JSON.stringify(gs)); } catch (e) {}
     tab = 'Ingresos';
-    return syncSheet();
+    return syncSheet(false);
   }
   if (action === 'gs-clear') {
     gs = { url: '', key: '' }; inbox = []; gsMsg = '';
@@ -1494,7 +1493,8 @@ function gsClick(button) {
     const channel = /bcp/i.test(mv.origen || '') ? 'BCP' : 'Yape';
     S.yape.push({ id, accId, channel, origen: mv.origen, nom, monto, fecha, dir: isIncome(mv) ? 'in' : 'out' });
   }
-  S.vistos.push(id); S.porMarcar.push(id);
+  if (!S.vistos.includes(id)) S.vistos.push(id);
+  if (!S.porMarcar.includes(id)) S.porMarcar.push(id);
   inbox = inbox.filter(m => m !== mv); gsMsg = '';
   save(); draw();
   markProcessed().then(redraw);
@@ -1613,10 +1613,10 @@ function securityView() {
     </label>
     <p class="status">${esc(secMsg)}</p>
     <div class="row">
-      ${canWebAuthn() ? `<button class="p" data-a="auth-reg-faceid">${AUTH.credId ? 'Reconfigurar Face ID' : 'Activar Face ID'}</button>` : ''}
-      ${AUTH.credId ? `<button data-a="auth-disable-faceid">Quitar Face ID</button>` : ''}
-      <button data-a="auth-lock">Bloquear ahora</button>
-      <button class="btn-danger" data-a="auth-reset">${resetAuthConfirm ? 'Toca otra vez para cambiar clave' : 'Cambiar usuario / clave'}</button>
+      ${canWebAuthn() ? `<button type="button" class="p" data-a="auth-reg-faceid">${AUTH.credId ? 'Reconfigurar Face ID' : 'Activar Face ID'}</button>` : ''}
+      ${AUTH.credId ? `<button type="button" data-a="auth-disable-faceid">Quitar Face ID</button>` : ''}
+      <button type="button" data-a="auth-lock">Bloquear ahora</button>
+      <button type="button" class="btn-danger" data-a="auth-reset">${resetAuthConfirm ? 'Toca otra vez para cambiar clave' : 'Cambiar usuario / clave'}</button>
     </div>
   </details>`;
 }
@@ -1628,7 +1628,7 @@ function unlockApp() {
   setTimeout(() => { gate.hidden = true; gate.classList.remove('out'); }, 220);
   hoy = iso(new Date());
   draw();
-  syncSheet();
+  syncSheet(false);
 }
 function lockApp() {
   unlocked = false; authMsg = ''; authMsgOk = false;
@@ -1662,7 +1662,7 @@ async function authClick(btn) {
   }
 }
 
-/* ===== Formularios (Login, Movimiento manual, Agregar cuenta, Fijar saldo) ===== */
+/* ===== Formularios (Login, Movimiento manual, Agregar cuenta, Editar cuenta) ===== */
 document.addEventListener('submit', async e => {
   const id = e.target.id;
   if (id === 'auth-setup-form') {
@@ -1724,6 +1724,7 @@ document.addEventListener('submit', async e => {
       };
       S.accounts.push(newAcc);
       selectedItem = 'acc:' + newAcc.id;
+      accMsg = 'Cuenta agregada.';
     } else {
       const newCard = {
         ...baseCard(),
@@ -1739,19 +1740,29 @@ document.addEventListener('submit', async e => {
       S.cards.push(newCard);
       S.i = S.cards.length - 1;
       selectedItem = 'card:' + S.i;
+      accMsg = 'Tarjeta de crédito agregada.';
     }
     addDraft = { kind: 'debit', bank: 'Interbank', theme: 'interbank', name: '', balance: '', linkTo: '', linea: 1000, corte: 20, pago: 16 };
     showAddCardForm = false;
     save(); draw(); return;
   }
-  if (id === 'set-bal-form') {
+  if (id === 'edit-acc-form') {
     e.preventDefault();
     const acc = S.accounts.find(a => a.id === e.target.dataset.acc);
     if (!acc) return;
+    const newName = $('ea_name').value.trim();
+    if (newName) acc.name = newName;
+    const linked = $('ea_links').value.split(',').map(s => s.trim()).filter(Boolean);
+    if (linked.length) {
+      acc.linked = linked;
+      if (linked.length > 1) acc.bank = linked.join(' · ');
+    }
     const target = +$('ea_target').value;
-    if (Number.isNaN(target)) return;
-    const st = accountStats(acc);
-    acc.baseBalance = Math.round((target - (st.allIn - st.allOut)) * 100) / 100;
+    if (!Number.isNaN(target)) {
+      const st = accountStats(acc);
+      acc.baseBalance = Math.round((target - (st.allIn - st.allOut)) * 100) / 100;
+    }
+    accMsg = 'Cambios y saldo guardados.';
     save(); draw();
   }
 });
@@ -1762,7 +1773,7 @@ document.addEventListener('visibilitychange', () => {
   if (unlocked && AUTH.hash && AUTH.autoLock >= 0) {
     if (AUTH.autoLock === 0 || (Date.now() - hiddenAt) / 1000 >= AUTH.autoLock) { lockApp(); return; }
   }
-  if (unlocked) syncSheet();
+  if (unlocked) syncSheet(false);
 });
 
 renderAuthGate(false);
