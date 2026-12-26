@@ -354,31 +354,14 @@ button.on, .p {
   max-width: 460px;
 }
 .empty-ico {
-  width: 72px;
-  height: 72px;
-  margin: 0 auto 18px;
-  border-radius: 22px;
-  display: grid;
-  place-items: center;
-  background: var(--a-soft);
-  color: var(--a);
+  width: 72px; height: 72px; margin: 0 auto 18px;
+  border-radius: 22px; display: grid; place-items: center;
+  background: var(--a-soft); color: var(--a);
   box-shadow: 0 14px 28px -12px rgba(37, 80, 255, .38);
 }
 .empty-ico svg { width: 34px; height: 34px; }
-.empty-state h3 {
-  margin: 0 0 8px;
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: -.03em;
-  color: var(--t);
-}
-.empty-state p {
-  margin: 0 auto 22px;
-  max-width: 320px;
-  color: var(--m);
-  font-size: 14px;
-  line-height: 1.5;
-}
+.empty-state h3 { margin: 0 0 8px; font-size: 23px; font-weight: 800; letter-spacing: -.03em; color: var(--t); }
+.empty-state p { margin: 0 auto 22px; max-width: 320px; color: var(--m); font-size: 14px; line-height: 1.5; }
 
 /* ===== Tarjetas Redondeadas Metálicas ===== */
 .card {
@@ -468,9 +451,7 @@ button.on, .p {
   display: block; font-size: 11px; font-weight: 700;
   letter-spacing: .07em; text-transform: uppercase; opacity: .78;
 }
-.card-name {
-  display: block; font-size: 15px; font-weight: 800; letter-spacing: .01em; opacity: .98;
-}
+.card-name { display: block; font-size: 15px; font-weight: 800; letter-spacing: .01em; opacity: .98; }
 .card-tags { position: relative; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
 .card-tag {
   display: inline-flex; align-items: center; gap: 4px;
@@ -514,17 +495,18 @@ button.on, .p {
 }
 .card.is-selected { box-shadow: 0 0 0 2.5px var(--cyan), var(--card-shadow); margin-bottom: 10px; }
 
-/* ===== Tarjeta de Rueda Financiera ===== */
-.wheel-card {
+/* ===== Tarjetas Premium de Sección (Rueda, Pago, Cuotas, Calendario) ===== */
+.section-card, .wheel-card {
   background: var(--s);
   border: 1px solid var(--l);
   border-radius: 24px;
-  padding: 20px 18px 20px;
-  margin: 22px 0 8px;
+  padding: 20px 18px;
+  margin: 18px 0 12px;
   box-shadow: var(--shadow);
 }
-.wheel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.wheel-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: var(--t); }
+.wheel-head, .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.wheel-title, .sec-title { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: var(--t); }
+.sec-sub { margin: 4px 0 12px; font-size: 13px; color: var(--m); font-weight: 500; }
 .wheel-range { display: flex; align-items: center; gap: 6px; color: var(--m); font-size: 13px; font-weight: 600; margin: 6px 0 14px; }
 .wheel-range svg { width: 15px; height: 15px; flex-shrink: 0; }
 .wheel-tabs { display: inline-flex; gap: 3px; padding: 3px; border-radius: 999px; background: var(--s2); border: 1px solid var(--l); }
@@ -553,6 +535,99 @@ button.on, .p {
 .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; pointer-events: none; }
 .donut-center small { font-size: 10.5px; font-weight: 700; color: var(--m); text-transform: uppercase; letter-spacing: .04em; }
 .donut-center strong { font-size: 13px; font-weight: 800; color: var(--t); margin-top: 1px; line-height: 1.15; }
+
+/* ===== Cuotas Interactivas, Pagos y Calendario Mensual ===== */
+.quick-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 12px; }
+.quick-chip {
+  padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+  background: var(--s2); border: 1px solid var(--l2); color: var(--t);
+}
+.quick-chip:hover, .quick-chip.hi { background: var(--a-soft); border-color: var(--a); color: var(--a); }
+.pay-preview {
+  margin: 12px 0;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: var(--s2);
+  border: 1px solid var(--l);
+  font-size: 13px;
+  color: var(--t);
+  line-height: 1.45;
+}
+.pay-preview.warn { background: var(--r-soft); border-color: rgba(220, 44, 76, .25); }
+.pay-preview.ok { background: var(--g-soft); border-color: rgba(13, 150, 104, .25); }
+
+.cuota-list { display: grid; gap: 10px; margin-top: 12px; }
+.cuota-item {
+  background: var(--s2);
+  border: 1px solid var(--l);
+  border-left: 4px solid var(--a);
+  border-radius: 18px;
+  padding: 13px 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.cuota-item.st-overdue { border-left-color: var(--r); }
+.cuota-item.st-soon { border-left-color: var(--pa); }
+.cuota-item.st-paid { border-left-color: var(--g); opacity: .82; }
+.cuota-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.cuota-name { font-size: 15px; font-weight: 800; color: var(--t); }
+.cuota-amt { font-size: 17px; font-weight: 800; color: var(--t); text-align: right; white-space: nowrap; }
+.cuota-amt small { display: block; font-size: 11px; font-weight: 600; color: var(--m); }
+.cuota-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; color: var(--m); font-weight: 600; }
+.st-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+}
+.st-pill.overdue { background: var(--r-soft); color: var(--r); }
+.st-pill.soon { background: var(--pa-soft); color: var(--pa); }
+.st-pill.pending { background: var(--a-soft); color: var(--a); }
+.st-pill.paid { background: var(--g-soft); color: var(--g); }
+.mora-pill {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 7px;
+  padding: 4px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
+  background: var(--r-soft); color: var(--r);
+}
+.q-prog { height: 6px; border-radius: 99px; background: var(--l); overflow: hidden; margin-top: 9px; }
+.q-prog i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--g), var(--cyan)); }
+.q-prog-txt { font-size: 11.5px; color: var(--g); font-weight: 700; margin-top: 4px; }
+.cuota-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--l); }
+.qpay-box {
+  margin-top: 10px; padding: 12px; border-radius: 14px;
+  background: var(--s); border: 1px solid var(--l2);
+  animation: popIn .18s ease;
+}
+
+/* Calendario mensual interactivo abajo */
+.cal-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 12px; }
+.cal-nav b { font-size: 15.5px; font-weight: 800; text-transform: capitalize; }
+.cal-nav-btns { display: flex; align-items: center; gap: 6px; }
+.cal-nav-btn { width: 34px; height: 34px; padding: 0; border-radius: 50%; font-size: 17px; display: grid; place-items: center; }
+.cal-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; font-weight: 700; color: var(--m); margin-bottom: 12px; }
+.cal-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.cal-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.vcal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.vcal-wk { text-align: center; font-size: 11px; font-weight: 700; color: var(--m); text-transform: uppercase; padding-bottom: 4px; }
+.vcal-day {
+  position: relative; padding: 7px 2px 6px; min-height: 46px;
+  border-radius: 13px; border: 1px solid transparent; background: var(--s2);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  font-size: 13.5px; font-weight: 700; color: var(--t);
+}
+.vcal-day.is-today { border-color: var(--a); box-shadow: inset 0 0 0 1px var(--a); }
+.vcal-day.is-sel { background: linear-gradient(135deg, #2148ec, #38b6ff); color: #fff; border-color: transparent; }
+.vcal-day.has-ev { background: var(--s); border-color: var(--l2); }
+.vcal-day.is-sel.has-ev { background: linear-gradient(135deg, #2148ec, #38b6ff); }
+.vcal-dots { display: flex; gap: 3px; min-height: 6px; align-items: center; justify-content: center; }
+.vcal-dots i { width: 6px; height: 6px; border-radius: 50%; display: block; }
+.vcal-day.is-sel .vcal-dots i { box-shadow: 0 0 0 1.5px rgba(255,255,255,.75); }
+.ev-list { display: grid; gap: 8px; margin-top: 14px; }
+.ev-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--s2); border: 1px solid var(--l); border-left: 4px solid var(--c, var(--a));
+  border-radius: 15px; padding: 11px 13px;
+}
+.ev-title { display: block; font-size: 13.5px; font-weight: 700; color: var(--t); }
+.ev-sub { display: block; font-size: 11.5px; color: var(--m); font-weight: 600; margin-top: 2px; }
+.ev-amt { font-size: 14px; font-weight: 800; color: var(--c, var(--t)); white-space: nowrap; }
 
 /* Panel inline justo debajo de la tarjeta seleccionada */
 .inline-editor {
@@ -607,6 +682,7 @@ button.on, .p {
 }
 .mov-ico.in { background: var(--g-soft); color: var(--g); }
 .mov-ico.out { background: var(--pa-soft); color: var(--pa); }
+.mov-ico.buy { background: var(--a-soft); color: var(--a); }
 .mov-title {
   display: block; font-weight: 700; font-size: 14px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 195px;
@@ -642,13 +718,14 @@ details[open] > summary { margin-bottom: 10px; }
   border-left: 4px solid var(--w); background: var(--w-soft); color: var(--t);
   padding: 11px 14px; margin: 8px 0; border-radius: 13px; font-size: 13.5px; font-weight: 500;
 }
+.al.danger { border-left-color: var(--r); background: var(--r-soft); }
 .tw { overflow-x: auto; border-radius: 14px; border: 1px solid var(--l); background: var(--s); }
 table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
 th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--m); background: var(--s2); }
 td, th { padding: 9px 10px; border-bottom: 1px solid var(--l); text-align: left; white-space: nowrap; }
 tr:last-child td { border-bottom: 0; }
 
-/* ===== Onda de Flujo y Calendario (Cuotas) ===== */
+/* ===== Onda de Flujo y Mini Calendario (Simulador) ===== */
 .fw {
   position: relative; background: var(--s); border: 1px solid var(--l);
   border-radius: 22px; padding: 6px 0 12px; box-shadow: var(--shadow); margin: 8px 0 14px;
@@ -791,7 +868,7 @@ const parseNum = v => {
   return Number.isFinite(n) ? n : NaN;
 };
 
-/* ===== Estado de cuentas (sin tarjeta ficticia de crédito) ===== */
+/* ===== Estado de cuentas y crédito ===== */
 const baseCard = () => ({
   id: 'card_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
   banco: 'BBVA', nom: 'Mi Tarjeta', theme: 'bbva',
@@ -815,12 +892,16 @@ let S = { cards: [], i: 0, accounts: [baseYapeBcp()], yape: [], vistos: [], porM
 let tab = 'Ingresos';
 let ab = {};
 let hoy = iso(new Date());
-let meses = 6;
 let sim = null;
 let borrar = 0;
 let canSave = true;
 let movFilter = 'all';
 let wheelMode = 'flow';
+let qFilter = 'pend';
+let openQPay = -1;
+let calOff = 0;
+let calDaySel = '';
+let payMsg = '';
 let showManualForm = false;
 let showAddCardForm = false;
 let selectedItem = '';
@@ -882,7 +963,7 @@ function totalFunds() {
   return Math.round(S.accounts.reduce((t, a) => t + accountStats(a).balance, 0) * 100) / 100;
 }
 
-/* ===== Lógica de tarjetas de crédito ===== */
+/* ===== Motor de Tarjetas de Crédito (Pagos parciales + Interés por atraso con TEA) ===== */
 function cutFor(c, s) {
   const d = D(s);
   let k = md(d.getFullYear(), d.getMonth(), c.corte);
@@ -890,6 +971,8 @@ function cutFor(c, s) {
   return k;
 }
 const dueOf = (c, k) => md(k.getFullYear(), k.getMonth() + (c.pago > c.corte ? 0 : 1), c.pago);
+const dailyRateOf = c => (+c.tea > 0 ? Math.pow(1 + (+c.tea) / 100, 1 / 360) - 1 : 0);
+
 function plan(c, p) {
   const n = p.tipo == 'una' ? 1 : Math.max(1, p.n | 0), f = cutFor(c, p.proc || p.fecha), off = p.tipo == 'una' ? 0 : +c.desfase || 0, cents = Math.round(p.monto * 100);
   let q = Math.floor(cents / n), first = cents - q * (n - 1), int = false;
@@ -903,37 +986,368 @@ function plan(c, p) {
     return { nom: p.nom, j: j + 1, n, monto: (j ? q : first) / 100, corte: iso(k), vence: iso(dueOf(c, k)), int };
   });
 }
+
 function dataFor(c, extra) {
   let q = [...c.compras, ...(extra ? [extra] : [])].flatMap(p => plan(c, p));
   let k = cutFor(c, c.act);
   for (let j = 0; j < 12; j++) {
-    const x = md(k.getFullYear(), k.getMonth() + j, c.corte), add = (nom, m) => m > 0 && iso(x) <= hoy && q.push({ nom, j: 1, n: 1, monto: +m, corte: iso(x), vence: iso(dueOf(c, x)) });
+    const x = md(k.getFullYear(), k.getMonth() + j, c.corte);
+    const add = (nom, m) => m > 0 && iso(x) <= hoy && q.push({ nom, j: 1, n: 1, monto: +m, corte: iso(x), vence: iso(dueOf(c, x)), int: false });
     add('Seguros y comisiones', c.seguro);
     if (j == 0) add('Membresía', c.memb);
   }
-  q.sort((a, b) => a.vence.localeCompare(b.vence));
-  let pool = sum(c.pagos.filter(p => p.fecha <= hoy));
-  const pagado = pool;
-  q.forEach(x => { const u = Math.min(pool, x.monto); pool -= u; x.saldo = Math.round((x.monto - u) * 100) / 100; });
-  const pend = q.filter(x => x.saldo > 0), s = a => Math.round(a.reduce((t, x) => t + x.saldo, 0) * 100) / 100, deuda = s(pend), next = pend.find(x => x.vence >= hoy);
-  return { q, pend, pagado, deuda, disp: c.linea - deuda, next, toca: next ? s(pend.filter(x => x.vence <= next.vence)) : s(pend), fact: s(pend.filter(x => x.corte <= hoy)), porf: s(pend.filter(x => x.corte > hoy)), venc: s(pend.filter(x => x.vence < hoy)) };
+  q.sort((a, b) => a.vence.localeCompare(b.vence) || a.corte.localeCompare(b.corte));
+
+  const dr = dailyRateOf(c);
+  const pays = c.pagos
+    .map(p => ({ fecha: p.fecha || hoy, rem: Math.round((+p.monto || 0) * 100) / 100 }))
+    .filter(p => p.rem > 0)
+    .sort((a, b) => a.fecha.localeCompare(b.fecha));
+
+  q.forEach((x, idx) => {
+    x._idx = idx;
+    let rem = Math.round(x.monto * 100) / 100;
+    let paid = 0;
+    let mora = 0;
+    let lateDays = 0;
+    let lastDate = x.vence;
+
+    for (let i = 0; i < pays.length && rem > 0; i++) {
+      const p = pays[i];
+      if (p.rem <= 0) continue;
+      if (p.fecha > lastDate) {
+        const dLate = days(lastDate, p.fecha);
+        if (dLate > 0) {
+          lateDays += dLate;
+          if (dr > 0) {
+            const acc = Math.round(rem * (Math.pow(1 + dr, dLate) - 1) * 100) / 100;
+            mora = Math.round((mora + acc) * 100) / 100;
+            rem = Math.round((rem + acc) * 100) / 100;
+          }
+          lastDate = p.fecha;
+        }
+      }
+      const u = Math.min(p.rem, rem);
+      p.rem = Math.round((p.rem - u) * 100) / 100;
+      rem = Math.round((rem - u) * 100) / 100;
+      paid = Math.round((paid + u) * 100) / 100;
+    }
+
+    if (rem > 0 && hoy > lastDate) {
+      const dLateNow = days(lastDate, hoy);
+      if (dLateNow > 0) {
+        lateDays += dLateNow;
+        if (dr > 0) {
+          const acc = Math.round(rem * (Math.pow(1 + dr, dLateNow) - 1) * 100) / 100;
+          mora = Math.round((mora + acc) * 100) / 100;
+          rem = Math.round((rem + acc) * 100) / 100;
+        }
+      }
+    }
+
+    x.mora = mora;
+    x.total = Math.round((x.monto + mora) * 100) / 100;
+    x.pagado = paid;
+    x.saldo = rem;
+    x.lateDays = lateDays;
+    x.status = rem <= 0 ? 'paid' : (x.vence < hoy ? 'overdue' : (days(hoy, x.vence) <= 7 ? 'soon' : 'pending'));
+  });
+
+  const pend = q.filter(x => x.saldo > 0);
+  const s = a => Math.round(a.reduce((t, x) => t + x.saldo, 0) * 100) / 100;
+  const deuda = s(pend);
+  const moraTotal = Math.round(q.reduce((t, x) => t + x.mora, 0) * 100) / 100;
+  const pagado = sum(c.pagos);
+  const next = pend.find(x => x.vence >= hoy);
+  const toca = next ? s(pend.filter(x => x.vence <= next.vence)) : s(pend);
+  const venc = s(pend.filter(x => x.vence < hoy));
+  return {
+    q, pend, pagado, deuda, moraTotal,
+    disp: Math.round((c.linea - deuda) * 100) / 100,
+    next, toca,
+    fact: s(pend.filter(x => x.corte <= hoy)),
+    porf: s(pend.filter(x => x.corte > hoy)),
+    venc
+  };
 }
 const data = extra => dataFor(C(), extra);
 const box = (t, v) => `<div class="box"><small>${t}</small><strong>${v}</strong></div>`;
 const months = (q, n) => Array.from({ length: n }, (_, j) => { const k = iso(md(D(hoy).getFullYear(), D(hoy).getMonth() + j, 1)).slice(0, 7); return [k, sum(q.filter(x => x.vence.startsWith(k)).map(x => ({ monto: x.saldo })))]; });
+
 function alerts(d) {
   const c = C(), a = [], k = iso(cutFor(c, hoy)), dk = days(hoy, k);
-  if (dk <= 5) a.push(`Tu corte es el ${F(k)} (faltan ${dk} días).`);
-  if (d.next && days(hoy, d.next.vence) <= 7) a.push(`Vence ${M(d.toca)} el ${F(d.next.vence)}.`);
-  if (d.venc > 0) a.push(`Tienes ${M(d.venc)} vencido. Puede generar intereses y cargos; revisa tu contrato.` + (+c.tea > 0 ? ` Interés aproximado de un mes: ${M(d.venc * (Math.pow(1 + c.tea / 100, 1 / 12) - 1))}.` : ''));
-  if (d.disp < 0) a.push('Superas tu línea de crédito. Podrían aplicarse cargos.');
-  else if (d.deuda > c.linea * .7) a.push('Usas más del 70 % de tu línea.');
-  months(d.q, 12).forEach(([m, v]) => { if (+c.presu && v > c.presu) a.push(`En ${m} vencen ${M(v)}, más que tu presupuesto de ${M(+c.presu)}.`); });
-  if (d.q.some(x => x.int)) a.push('Tienes compras con intereses (cálculo aproximado).');
-  return a.map(x => `<div class="al">${x}</div>`).join('') || '<p>Sin alertas por ahora.</p>';
+  if (dk <= 5) a.push({ txt: `Tu corte es el ${F(k)} (faltan ${dk} días).`, danger: false });
+  if (d.next && days(hoy, d.next.vence) <= 7) a.push({ txt: `Vence ${M(d.toca)} el ${F(d.next.vence)}.`, danger: false });
+  if (d.venc > 0) {
+    a.push({
+      txt: `Tienes ${M(d.venc)} vencido` + (d.moraTotal > 0 ? ` (incluye ${M(d.moraTotal)} de interés por atraso con tu TEA de ${c.tea}%).` : `. Configura tu TEA % en Tarjetas para calcular el interés exacto por atraso.`),
+      danger: true
+    });
+  }
+  if (d.disp < 0) a.push({ txt: 'Superas tu línea de crédito. Podrían aplicarse cargos.', danger: true });
+  else if (d.deuda > c.linea * .7) a.push({ txt: 'Usas más del 70 % de tu línea.', danger: false });
+  months(d.q, 12).forEach(([m, v]) => { if (+c.presu && v > c.presu) a.push({ txt: `En ${m} vencen ${M(v)}, más que tu presupuesto de ${M(+c.presu)}.`, danger: false }); });
+  if (d.q.some(x => x.int)) a.push({ txt: 'Tienes compras con intereses (cálculo aproximado).', danger: false });
+  return a.map(x => `<div class="al ${x.danger ? 'danger' : ''}">${x.txt}</div>`).join('');
 }
-const table = q => `<div class="tw"><table><tr><th>Cuota</th><th>Importe</th><th>Corte</th><th>Vence</th><th>Días</th></tr>${q.map(x => `<tr><td>${x.j}/${x.n}</td><td>${M(x.monto)}</td><td>${F(x.corte)}</td><td>${F(x.vence)}</td><td>${days(hoy, x.vence)}</td></tr>`).join('')}</table></div>`;
 const inp = (id, t, type, val, ex = '') => `<label>${t}<input id="${id}" type="${type}" value="${esc(val)}" ${ex}></label>`;
+
+/* ===== Cuotas Interactivas, Registro de Pago y Calendario Mensual ===== */
+function renderCuotasList(c, d) {
+  const pendCount = d.q.filter(x => x.saldo > 0).length;
+  const paidCount = d.q.filter(x => x.saldo <= 0).length;
+  const list = d.q.filter(x => qFilter === 'all' ? true : qFilter === 'pend' ? x.saldo > 0 : x.saldo <= 0);
+  const needTeaBanner = !(+c.tea > 0) && d.q.some(x => x.lateDays > 0);
+
+  return `<section class="section-card">
+    <div class="sec-head">
+      <h3 class="sec-title">Mis cuotas (${pendCount})</h3>
+      ${!(+c.tea > 0) ? `<button type="button" class="pill-btn" data-a="jump-card-tea">Configurar TEA %</button>` : `<span class="st-pill pending">TEA ${c.tea}%</span>`}
+    </div>
+    <p class="sec-sub">${d.moraTotal > 0 ? `Incluye ${MF(c.moneda, d.moraTotal)} de intereses por atraso ya sumados a tu deuda.` : 'Toca cualquier cuota para hacer un abono parcial o pagarla completa.'}</p>
+    ${needTeaBanner ? `<div class="al danger">Tienes cuotas con atraso pero tu TEA está en 0%. <button type="button" class="mini-del" style="margin-left:6px;color:var(--r);border-color:var(--r)" data-a="jump-card-tea">Poner TEA %</button></div>` : ''}
+    <div class="seg" style="margin-top:8px">
+      <button type="button" class="${qFilter === 'pend' ? 'on' : ''}" data-a="qfilter" data-j="pend">Pendientes (${pendCount})</button>
+      <button type="button" class="${qFilter === 'paid' ? 'on' : ''}" data-a="qfilter" data-j="paid">Pagadas (${paidCount})</button>
+      <button type="button" class="${qFilter === 'all' ? 'on' : ''}" data-a="qfilter" data-j="all">Todas (${d.q.length})</button>
+    </div>
+    <div class="cuota-list">
+      ${list.length ? list.map(x => {
+        const dd = days(hoy, x.vence);
+        const pill = x.status === 'paid'
+          ? `<span class="st-pill paid">Pagada ✓</span>`
+          : x.status === 'overdue'
+            ? `<span class="st-pill overdue">Vencida hace ${Math.abs(dd)} día${Math.abs(dd) === 1 ? '' : 's'}</span>`
+            : x.status === 'soon'
+              ? `<span class="st-pill soon">${dd === 0 ? 'Vence hoy' : 'Vence en ' + dd + ' día' + (dd === 1 ? '' : 's')}</span>`
+              : `<span class="st-pill pending">En ${dd} días</span>`;
+        const pct = x.total > 0 ? Math.min(100, Math.round((x.pagado / x.total) * 100)) : 100;
+        const isOpen = openQPay === x._idx && x.saldo > 0;
+        return `<article class="cuota-item st-${x.status}">
+          <div class="cuota-top">
+            <div style="min-width:0">
+              <span class="cuota-name">${esc(x.nom)}</span>
+              <div class="cuota-meta">
+                <span>Cuota ${x.j}/${x.n}</span>
+                <span>·</span>
+                <span>Vence ${F(x.vence)}</span>
+                ${pill}
+              </div>
+            </div>
+            <div class="cuota-amt">
+              ${x.saldo > 0 ? MF(c.moneda, x.saldo) : MF(c.moneda, x.total)}
+              <small>${x.saldo > 0 ? (x.pagado > 0 ? 'falta pagar' : 'importe') : 'pagado'}</small>
+            </div>
+          </div>
+          ${x.mora > 0 ? `<div class="mora-pill">+ ${MF(c.moneda, x.mora)} interés por atraso (${x.lateDays} d)</div>` : (x.lateDays > 0 && !(+c.tea > 0) ? `<div class="mora-pill">${x.lateDays} días de atraso (TEA sin configurar)</div>` : '')}
+          ${x.pagado > 0 && x.saldo > 0 ? `
+            <div class="q-prog"><i style="width:${pct}%"></i></div>
+            <div class="q-prog-txt">Abonado ${MF(c.moneda, x.pagado)} de ${MF(c.moneda, x.total)} (${pct}%)</div>
+          ` : ''}
+          ${x.saldo > 0 ? `<div class="cuota-foot">
+            <small style="color:var(--m);font-weight:600">Corte: ${F(x.corte)}</small>
+            <button type="button" class="pill-btn" data-a="toggle-qpay" data-j="${x._idx}">${isOpen ? 'Cerrar' : 'Abonar / Pagar'}</button>
+          </div>` : `<div class="cuota-foot"><small style="color:var(--m);font-weight:600">Corte: ${F(x.corte)}</small><small style="color:var(--g);font-weight:700">Liquidada</small></div>`}
+          ${isOpen ? `<form class="qpay-box" id="qpay-form" data-nom="${esc(x.nom)} (${x.j}/${x.n})">
+            <div class="grid" style="margin-top:0">
+              <label>Monto a abonar (${esc(c.moneda)})
+                <input id="qp_monto" type="text" inputmode="decimal" value="${x.saldo.toFixed(2)}" required>
+              </label>
+              <label>Fecha de pago
+                <input id="qp_fecha" type="date" value="${hoy}" required>
+              </label>
+            </div>
+            <label style="margin-top:8px">¿Descontar de alguna cuenta?
+              <select id="qp_acc">
+                <option value="">Solo registrar en tarjeta</option>
+                ${S.accounts.map(a => `<option value="${esc(a.id)}">Descontar de ${esc(a.bank)}</option>`).join('')}
+              </select>
+            </label>
+            <p class="row" style="margin:10px 0 0">
+              <button type="submit" class="p wide">Confirmar abono</button>
+            </p>
+          </form>` : ''}
+        </article>`;
+      }).join('') : `<div class="box" style="text-align:center"><small>${qFilter === 'pend' ? 'No tienes cuotas pendientes por pagar.' : qFilter === 'paid' ? 'Aún no tienes cuotas pagadas.' : 'Guarda una compra en el simulador de arriba para ver tus cuotas aquí.'}</small></div>`}
+    </div>
+  </section>`;
+}
+
+function payPreviewHTML(c, d, amtVal, dateVal) {
+  const amt = parseNum(amtVal);
+  const f = dateVal || hoy;
+  const firstDue = d.pend[0]?.vence || null;
+  let extraInt = 0;
+  let lateD = 0;
+  if (firstDue && f > firstDue && d.deuda > 0) {
+    const refBase = firstDue > hoy ? firstDue : hoy;
+    if (f > refBase) {
+      lateD = days(firstDue, f);
+      const dExtra = days(refBase, f);
+      const dr = dailyRateOf(c);
+      if (dr > 0 && dExtra > 0) {
+        const affected = sum(d.pend.filter(x => x.vence < f).map(x => ({ monto: x.saldo })));
+        extraInt = Math.round(affected * (Math.pow(1 + dr, dExtra) - 1) * 100) / 100;
+      }
+    }
+  }
+  const newDebt = Math.max(0, Math.round((d.deuda + extraInt - (amt > 0 ? amt : 0)) * 100) / 100);
+  if (!(amt > 0)) {
+    return `<div class="pay-preview">Ingresa un monto (total o parcial) y se restará directo de tu deuda actual de <b>${MF(c.moneda, d.deuda)}</b>.</div>`;
+  }
+  if (lateD > 0) {
+    return `<div class="pay-preview warn">
+      <b>Pago con ${lateD} día${lateD === 1 ? '' : 's'} de atraso:</b> ${extraInt > 0 ? `se sumarán aprox. <b>+ ${MF(c.moneda, extraInt)}</b> de interés (TEA ${c.tea}%).` : `configura tu TEA % en Tarjetas para calcular el interés por mora.`}<br>
+      Deuda tras este abono: <b>${MF(c.moneda, newDebt)}</b>.
+    </div>`;
+  }
+  return `<div class="pay-preview ok">
+    Al abonar <b>${MF(c.moneda, amt)}</b>, tu deuda baja de ${MF(c.moneda, d.deuda)} → <b>${MF(c.moneda, newDebt)}</b>${newDebt === 0 ? ' (¡quedaría en cero!)' : ''}.
+  </div>`;
+}
+
+function updatePayPreview() {
+  const slot = $('pay-preview-slot'), c = C();
+  if (!slot || !c) return;
+  slot.innerHTML = payPreviewHTML(c, data(), $('pm')?.value, $('pf')?.value);
+}
+
+function renderPayCard(c, d) {
+  const half = d.toca > 0 ? Math.round((d.toca / 2) * 100) / 100 : (d.deuda > 0 ? Math.round((d.deuda / 2) * 100) / 100 : 0);
+  const initAmt = d.toca > 0 ? d.toca.toFixed(2) : '';
+  return `<section class="section-card" id="pay-card-box">
+    <div class="sec-head">
+      <h3 class="sec-title">Registrar pago a tarjeta</h3>
+      <span class="st-pill ${d.deuda > 0 ? 'soon' : 'paid'}">${d.deuda > 0 ? 'Deuda ' + MF(c.moneda, d.deuda) : 'Al día ✓'}</span>
+    </div>
+    <p class="sec-sub">Puedes pagar el total del mes o hacer cualquier abono parcial; se descuenta de inmediato.</p>
+    ${d.deuda > 0 ? `<div class="quick-chips">
+      ${d.toca > 0 ? `<button type="button" class="quick-chip hi" data-a="fill-pm" data-j="${d.toca.toFixed(2)}">Te toca (${MF(c.moneda, d.toca)})</button>` : ''}
+      ${d.deuda !== d.toca ? `<button type="button" class="quick-chip" data-a="fill-pm" data-j="${d.deuda.toFixed(2)}">Deuda total (${MF(c.moneda, d.deuda)})</button>` : ''}
+      ${half > 0 ? `<button type="button" class="quick-chip" data-a="fill-pm" data-j="${half.toFixed(2)}">Abono 50% (${MF(c.moneda, half)})</button>` : ''}
+    </div>` : ''}
+    <form id="card-pay-form">
+      <div class="grid" style="margin-top:0">
+        <label>¿Cuánto pagaste? (${esc(c.moneda)})
+          <input id="pm" type="text" inputmode="decimal" placeholder="0.00" value="${initAmt}" required>
+        </label>
+        <label>Fecha de pago
+          <input id="pf" type="date" value="${hoy}" required>
+        </label>
+      </div>
+      <label style="margin-top:10px">Origen del dinero (opcional)
+        <select id="pacc">
+          <option value="">Solo descontar de esta tarjeta</option>
+          ${S.accounts.map(a => `<option value="${esc(a.id)}">Descontar también de ${esc(a.bank)}</option>`).join('')}
+        </select>
+      </label>
+      <div id="pay-preview-slot">${payPreviewHTML(c, d, initAmt, hoy)}</div>
+      ${payMsg ? `<p class="ok-note" style="margin-bottom:10px">${esc(payMsg)}</p>` : ''}
+      <button type="submit" class="p wide">Guardar pago</button>
+    </form>
+  </section>`;
+}
+
+function renderCreditCalendar(c, d) {
+  const h = D(hoy);
+  const m = new Date(h.getFullYear(), h.getMonth() + calOff, 1);
+  const y = m.getFullYear(), mm = m.getMonth();
+  const mKey = iso(m).slice(0, 7);
+  const daysInMonth = new Date(y, mm + 1, 0).getDate();
+  const firstOffset = (m.getDay() + 6) % 7;
+  const monthLabel = m.toLocaleDateString('es-PE', { month: 'long', year: 'numeric' });
+
+  const evs = [];
+  const pushEv = (f, col, title, sub, amt) => {
+    if (f.startsWith(mKey)) evs.push({ f, col, title, sub, amt });
+  };
+
+  c.compras.forEach(p => pushEv(p.proc || p.fecha, 'var(--a)', 'Compra: ' + p.nom, p.tipo === 'una' ? 'De una sola vez' : `${p.n} cuotas`, MF(c.moneda, +p.monto)));
+  c.pagos.forEach(p => pushEv(p.fecha, 'var(--g)', 'Pago realizado', p.note || 'Abono a tarjeta', '− ' + MF(c.moneda, +p.monto)));
+
+  const cutDate = iso(md(y, mm, c.corte));
+  const cutTotal = sum(d.q.filter(x => x.corte === cutDate).map(x => ({ monto: x.monto })));
+  pushEv(cutDate, 'var(--co)', 'Corte y facturación', cutTotal > 0 ? 'Se facturan tus cuotas del ciclo' : 'Cierre de ciclo mensual', cutTotal > 0 ? MF(c.moneda, cutTotal) : 'Día ' + c.corte);
+
+  let hasDueOnPayDay = false;
+  const payRefDate = iso(md(y, mm, c.pago));
+  d.q.forEach(x => {
+    if (!x.vence.startsWith(mKey)) return;
+    if (x.vence === payRefDate) hasDueOnPayDay = true;
+    const col = x.saldo <= 0 ? 'var(--g)' : x.vence < hoy ? 'var(--r)' : 'var(--pa)';
+    const sub = x.saldo <= 0
+      ? `Pagada ✓ · Facturada el ${F(x.corte)}`
+      : (x.mora > 0 ? `Incluye +${MF(c.moneda, x.mora)} interés · ` : '') + `Falta pagar · Corte ${F(x.corte)}`;
+    pushEv(x.vence, col, `Vence ${x.nom} (${x.j}/${x.n})`, sub, MF(c.moneda, x.saldo > 0 ? x.saldo : x.total));
+  });
+  if (!hasDueOnPayDay) {
+    pushEv(payRefDate, 'var(--pa)', 'Día límite de pago', 'Sin cuotas por vencer en esta fecha', 'Día ' + c.pago);
+  }
+
+  evs.sort((a, b) => a.f.localeCompare(b.f));
+  const byDay = new Map();
+  evs.forEach(ev => {
+    const arr = byDay.get(ev.f) || [];
+    arr.push(ev);
+    byDay.set(ev.f, arr);
+  });
+
+  const activeSel = calDaySel && calDaySel.startsWith(mKey) ? calDaySel : '';
+  const shownEvs = activeSel ? (byDay.get(activeSel) || []) : evs;
+
+  return `<section class="section-card">
+    <div class="sec-head">
+      <h3 class="sec-title">Calendario de vencimientos</h3>
+      <button type="button" class="pill-btn" data-a="cc-today">Hoy</button>
+    </div>
+    <div class="cal-nav">
+      <b>${esc(monthLabel)}</b>
+      <div class="cal-nav-btns">
+        <button type="button" class="cal-nav-btn" data-a="cc-m" data-j="-1" aria-label="Mes anterior">‹</button>
+        <button type="button" class="cal-nav-btn" data-a="cc-m" data-j="1" aria-label="Mes siguiente">›</button>
+      </div>
+    </div>
+    <div class="cal-legend">
+      <span><i style="background:var(--a)"></i>Compra</span>
+      <span><i style="background:var(--co)"></i>Corte</span>
+      <span><i style="background:var(--pa)"></i>Pago</span>
+      <span><i style="background:var(--g)"></i>Pagado</span>
+      <span><i style="background:var(--r)"></i>Vencido</span>
+    </div>
+    <div class="vcal-grid">
+      ${['lu', 'ma', 'mi', 'ju', 'vi', 'sá', 'do'].map(w => `<div class="vcal-wk">${w}</div>`).join('')}
+      ${'<div></div>'.repeat(firstOffset)}
+      ${Array.from({ length: daysInMonth }, (_, i) => {
+        const f = iso(new Date(y, mm, i + 1));
+        const dayEvs = byDay.get(f) || [];
+        const uniqueCols = [...new Set(dayEvs.map(x => x.col))].slice(0, 3);
+        const cls = [
+          'vcal-day',
+          f === hoy ? 'is-today' : '',
+          f === activeSel ? 'is-sel' : '',
+          dayEvs.length ? 'has-ev' : ''
+        ].filter(Boolean).join(' ');
+        return `<button type="button" class="${cls}" data-a="cc-day" data-j="${f}">
+          <span>${i + 1}</span>
+          <span class="vcal-dots">${uniqueCols.map(col => `<i style="background:${col}"></i>`).join('')}</span>
+        </button>`;
+      }).join('')}
+    </div>
+    <div class="row" style="margin-top:14px">
+      <small style="color:var(--m);font-weight:700;text-transform:uppercase;letter-spacing:.04em">${activeSel ? 'Eventos del ' + F(activeSel) : 'Agenda del mes (' + shownEvs.length + ')'}</small>
+      ${activeSel ? `<button type="button" class="mini-del" data-a="cc-clear">Ver todo el mes</button>` : ''}
+    </div>
+    <div class="ev-list">
+      ${shownEvs.length ? shownEvs.map(ev => `<div class="ev-item" style="--c:${ev.col}">
+        <div style="min-width:0">
+          <span class="ev-title">${esc(ev.title)}</span>
+          <span class="ev-sub">${F(ev.f)} · ${esc(ev.sub)}</span>
+        </div>
+        <span class="ev-amt">${esc(ev.amt)}</span>
+      </div>`).join('') : `<div class="box" style="text-align:center"><small>Sin eventos para este día.</small></div>`}
+    </div>
+  </section>`;
+}
 
 /* ===== Rueda Financiera ===== */
 function financeWheelHTML(monthList, ingMes, egrMes) {
@@ -1364,43 +1778,60 @@ const V = {
     }
     const c = C(), d = data();
     const p = sim || { nom: '', monto: 300, fecha: hoy, tipo: 'sin', n: 3, com: '', proc: '' };
-    const det = (k, t, h) => `<details data-k="${k}" ${ab[k] ? 'open' : ''}><summary>${t}</summary>${h}</details>`;
-    const del = (a, j, t) => `<div class="box row" style="margin:6px 0"><span>${t}</span><button type="button" data-a="${a}" data-j="${j}">Quitar</button></div>`;
-    return `${S.cards.length > 1 ? `<p><label>Tarjeta para simular<select id="sel">${S.cards.map((x, i) => `<option value="${i}" ${i == S.i ? 'selected' : ''}>${esc(x.nom)}</option>`).join('')}</select></label></p>` : ''}
+    const det = (k, t, h, col) => `<details data-k="${k}" ${ab[k] ? 'open' : ''} style="--c:${col}"><summary>${t}</summary>${h}</details>`;
+    const comprasHTML = c.compras.length
+      ? c.compras.map((x, j) => `<div class="mov-item">
+          <div class="mov-left">
+            <div class="mov-ico buy">🛍</div>
+            <div style="min-width:0">
+              <span class="mov-title">${esc(x.nom)}</span>
+              <span class="mov-meta">${F(x.fecha)} · ${x.tipo === 'una' ? '1 cuota' : x.n + ' cuotas'}${x.tipo === 'int' ? ' c/int' : ''}</span>
+            </div>
+          </div>
+          <div class="mov-right">
+            <strong>${M(+x.monto)}</strong>
+            <button type="button" class="mini-del" data-a="del" data-j="${j}">Quitar</button>
+          </div>
+        </div>`).join('')
+      : '<p><small class="status">Guarda una compra desde el simulador de arriba.</small></p>';
+    const pagosHTML = c.pagos.length
+      ? c.pagos.map((x, j) => `<div class="mov-item">
+          <div class="mov-left">
+            <div class="mov-ico in">✓</div>
+            <div style="min-width:0">
+              <span class="mov-title">${esc(x.note || 'Pago a tarjeta')}</span>
+              <span class="mov-meta">${F(x.fecha)}</span>
+            </div>
+          </div>
+          <div class="mov-right">
+            <strong class="in">− ${M(+x.monto)}</strong>
+            <button type="button" class="mini-del" data-a="dp" data-j="${j}">Quitar</button>
+          </div>
+        </div>`).join('')
+      : '<p><small class="status">Sin pagos registrados todavía.</small></p>';
+
+    return `${S.cards.length > 1 ? `<p><label>Tarjeta seleccionada<select id="sel">${S.cards.map((x, i) => `<option value="${i}" ${i == S.i ? 'selected' : ''}>${esc(x.nom)}</option>`).join('')}</select></label></p>` : ''}
     ${creditCardHTML(c, S.i, false, false)}
-    <div class="grid">${box('Te toca pagar', M(d.toca)) + box('Antes del', d.next ? F(d.next.vence) : 'Nada pendiente') + box('Deuda total', M(d.deuda))}</div>
+    <div class="grid">
+      ${box('Te toca pagar', M(d.toca))}
+      ${box('Antes del', d.next ? F(d.next.vence) : (d.venc > 0 ? 'Vencido' : 'Nada pendiente'))}
+      ${box('Deuda total', M(d.deuda))}
+      ${d.pagado > 0 ? box('Ya pagado', M(d.pagado)) : ''}
+    </div>
     ${d.q.length ? alerts(d) : ''}
 
     <h2>Simular compra en cuotas</h2>
     <label class="big">¿Cuánto cuesta? (${esc(c.moneda)})<input id="monto" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(p.monto)}"></label>
     <h2>¿Cómo la vas a pagar?</h2><input type="hidden" id="tipo" value="${p.tipo}"><div class="seg"><button type="button" data-a="op" data-j="una">De una sola vez</button><button type="button" data-a="op" data-j="sin">En cuotas</button></div>
     <div id="cuo"><h2>¿En cuántas cuotas?</h2><div class="seg">${[2, 3, 6, 12].map(n => `<button type="button" data-a="cu" data-j="${n}">${n}</button>`).join('')}<input id="n" type="number" min="1" max="36" value="${p.n}" aria-label="Otro número de cuotas"></div><div class="seg"><button type="button" data-a="op" data-j="sin">Sin intereses</button><button type="button" data-a="op" data-j="int">Con intereses</button></div></div>
-    <h2>Desliza para elegir el día</h2><p class="row"><span><i class="k" style="--c:var(--a)"></i>Compra</span><span><i class="k" style="--c:var(--co)"></i>Corte</span><span><i class="k" style="--c:var(--pa)"></i>Pago</span></p><div class="fw"><div class="fl" id="fl"></div></div><div id="mini"></div><p>${inp('fecha', 'O elige la fecha aquí', 'date', p.fecha)}</p><div id="res"></div>
+    <h2>Desliza para elegir el día</h2><p class="row"><span><i class="k" style="--c:var(--a)"></i>Compra</span><span><i class="k" style="--c:var(--co)"></i>Corte</span><span><i class="k" style="--c:var(--pa)"></i>Pago</span></p><div class="fw"><div class="fl" id="fl"></div></div><div id="mini"></div><input type="hidden" id="fecha" value="${esc(p.fecha)}"><div id="res"></div>
     <details data-k="opc" ${ab.opc ? 'open' : ''}><summary>Añadir nombre o comercio (opcional)</summary><div class="grid">${inp('nom', 'Producto', 'text', p.nom) + inp('com', 'Comercio', 'text', p.com) + inp('proc', 'Fecha de procesamiento', 'date', p.proc)}</div></details>
 
-    <h2>Registrar pago a tarjeta</h2>
-    <div class="grid">${inp('pm', '¿Cuánto pagaste?', 'number', d.toca || '', 'min="0" step="0.01"') + inp('pf', 'Fecha', 'date', hoy)}</div>
-    <p><button type="button" class="p wide" data-a="pay">Guardar pago</button></p>
-    ${d.pend.length ? det('pen', 'Cuotas pendientes', table(d.pend)) : ''}
-    ${det('com', 'Mis compras', c.compras.map((x, j) => del('del', j, `${esc(x.nom)}, ${M(+x.monto)}<br><small>${F(x.fecha)}</small>`)).join('') || '<p>Guarda una compra desde el simulador de arriba.</p>')}
-    ${det('pag', 'Mis pagos', c.pagos.map((x, j) => del('dp', j, `${F(x.fecha)}: ${M(+x.monto)}`)).join('') || '<p>Sin pagos todavía.</p>')}
-    ${det('cal', 'Calendario de vencimientos', V.Calendario())}`;
-  },
-
-  Calendario() {
-    const c = C();
-    if (!c) return '';
-    const d = data(), fin = iso(md(D(hoy).getFullYear(), D(hoy).getMonth() + meses, D(hoy).getDate())), ini = iso(md(D(hoy).getFullYear(), D(hoy).getMonth() - 1, 1)), e = [];
-    const add = (f, col, t, info) => f >= ini && f <= fin && e.push({ f, col, t, info });
-    c.compras.forEach(p => add(p.proc || p.fecha, 'var(--a)', 'Compra: ' + esc(p.nom), M(+p.monto)));
-    c.pagos.forEach(p => add(p.fecha, 'var(--g)', 'Pago realizado', M(+p.monto)));
-    let k = cutFor(c, ini);
-    for (let j = 0; j <= meses + 1; j++) {
-      const x = md(k.getFullYear(), k.getMonth() + j, c.corte);
-      add(iso(x), 'var(--m)', 'Corte y facturación', M(sum(d.q.filter(q => q.corte == iso(x)))));
-    }
-    d.q.forEach(x => add(x.vence, x.saldo <= 0 ? 'var(--g)' : x.vence < hoy ? 'var(--r)' : 'var(--w)', `Vence ${esc(x.nom)} ${x.j}/${x.n}`, `${M(x.monto)}. ${x.saldo <= 0 ? 'Pagada' : 'Falta ' + M(x.saldo)}. Facturada el ${F(x.corte)}.`));
-    return `<div class="row">${[6, 12].map(n => `<button type="button" data-a="meses" data-j="${n}" class="${meses == n ? 'on' : ''}">${n} meses</button>`).join('')}</div><p><small>Azul compra, gris corte, naranja pendiente, verde pagado, rojo vencido.</small></p>` + e.sort((a, b) => a.f.localeCompare(b.f)).map((x, i, a) => (i == 0 || a[i - 1].f.slice(0, 7) != x.f.slice(0, 7) ? `<h2>${D(x.f).toLocaleDateString('es-PE', { month: 'long', year: 'numeric' })}</h2>` : '') + `<details style="--c:${x.col}"><summary>${F(x.f)}: ${x.t}</summary>${x.info}</details>`).join('');
+    <div id="cuotas-list-slot">${renderCuotasList(c, d)}</div>
+    ${renderPayCard(c, d)}
+    ${det('com', `Historial de compras (${c.compras.length})`, comprasHTML, 'var(--a)')}
+    ${det('pag', `Historial de pagos (${c.pagos.length})`, pagosHTML, 'var(--g)')}
+    <div id="credit-cal-slot">${renderCreditCalendar(c, d)}</div>`;
   },
 
   Ajustes() {
@@ -1408,7 +1839,7 @@ const V = {
   }
 };
 
-/* ===== Onda deslizable y mini calendario ===== */
+/* ===== Onda deslizable y mini calendario (Simulador) ===== */
 function sync() {
   if (!$('tipo')) return;
   const t = $('tipo').value, n = +$('n').value;
@@ -1457,7 +1888,7 @@ function cal() {
   }).join('')}</div></div>`;
 }
 function mark() { const el = $('fl'); if (!el) return; const a = el.children; el.querySelector('.on')?.classList.remove('on'); a[sel]?.classList.add('on'); }
-const read = () => ({ nom: $('nom')?.value || 'Compra', monto: +($('monto')?.value || 0), fecha: $('fecha')?.value || hoy, tipo: $('tipo')?.value || 'sin', n: +($('n')?.value || 3), com: $('com')?.value || '', proc: $('proc')?.value || '' });
+const read = () => ({ nom: $('nom')?.value || 'Compra', monto: parseNum($('monto')?.value) || 0, fecha: $('fecha')?.value || hoy, tipo: $('tipo')?.value || 'sin', n: +($('n')?.value || 3), com: $('com')?.value || '', proc: $('proc')?.value || '' });
 function upd() {
   const c = C();
   if (!$('res') || !c) return;
@@ -1470,7 +1901,7 @@ function upd() {
   q.forEach(x => { lab(days(base0, x.corte), 'Corte ' + x.j); lab(days(base0, x.vence), 'Pago ' + x.j); });
   lab(sel, 'Compra');
   Q = q; off = 0; cal();
-  $('res').innerHTML = `<div class="box"><small>Comprando el ${F(p.fecha)}, pagas primero el</small><strong style="color:var(--pa)">${F(q[0].vence)}</strong>${days(p.fecha, q[0].vence)} días después. Disponible: ${M(data().disp)} → <b>${M(d.disp)}</b></div>
+  $('res').innerHTML = `<div class="box" style="margin-top:12px"><small>Comprando el ${F(p.fecha)}, pagas primero el</small><strong style="color:var(--pa)">${F(q[0].vence)}</strong>${days(p.fecha, q[0].vence)} días después. Disponible: ${M(data().disp)} → <b>${M(d.disp)}</b></div>
 <h2>Tu flujo</h2><ol class="vf">${it('a', p.fecha, 'Compra de ' + M(p.monto))}${q.map(x => it('co', x.corte, `Corte: se factura la cuota ${x.j}/${x.n}`) + it('pa', x.vence, `Pago ${x.j}/${x.n}: ${M(x.monto)}`)).join('')}</ol>${alerts(d)}
 <details data-k="cmp" ${ab.cmp ? 'open' : ''}><summary>Comparar formas de pago</summary><div class="tw"><table><tr><th>Opción</th><th>1.ª cuota</th><th>Total</th></tr>${[['Una cuota', 'una'], ['Sin intereses', 'sin'], ['Con intereses', 'int']].map(([t, tipo]) => {
     if (tipo == 'int' && !(+c.tea > 0)) return `<tr><td>${t}</td><td colspan=2>Falta la TEA en Tarjeta</td></tr>`;
@@ -1523,16 +1954,55 @@ document.addEventListener('click', e => {
     return;
   }
   if (a == 'day') { if (+$('fl').dataset.m > 4) { $('fl').dataset.m = 0; return; } $('fl').scrollTo({ left: +j * W, behavior: 'smooth' }); return; }
+  if (a == 'qfilter') {
+    qFilter = j; openQPay = -1;
+    if (c && $('cuotas-list-slot')) $('cuotas-list-slot').innerHTML = renderCuotasList(c, data());
+    return;
+  }
+  if (a == 'toggle-qpay') {
+    const idx = +j;
+    openQPay = (openQPay === idx) ? -1 : idx;
+    if (c && $('cuotas-list-slot')) $('cuotas-list-slot').innerHTML = renderCuotasList(c, data());
+    return;
+  }
+  if (a == 'fill-pm') {
+    if ($('pm')) { $('pm').value = j; updatePayPreview(); $('pm').focus(); }
+    return;
+  }
+  if (a == 'cc-m') {
+    calOff += +j; calDaySel = '';
+    if (c && $('credit-cal-slot')) $('credit-cal-slot').innerHTML = renderCreditCalendar(c, data());
+    return;
+  }
+  if (a == 'cc-today') {
+    calOff = 0; calDaySel = hoy;
+    if (c && $('credit-cal-slot')) $('credit-cal-slot').innerHTML = renderCreditCalendar(c, data());
+    return;
+  }
+  if (a == 'cc-day') {
+    calDaySel = (calDaySel === j) ? '' : j;
+    if (c && $('credit-cal-slot')) $('credit-cal-slot').innerHTML = renderCreditCalendar(c, data());
+    return;
+  }
+  if (a == 'cc-clear') {
+    calDaySel = '';
+    if (c && $('credit-cal-slot')) $('credit-cal-slot').innerHTML = renderCreditCalendar(c, data());
+    return;
+  }
+  if (a == 'jump-card-tea') {
+    tab = 'Tarjetas';
+    selectedItem = 'card:' + S.i;
+    ab.av = true;
+    showAddCardForm = false;
+    draw();
+    setTimeout(() => $('c_tea')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+    return;
+  }
   if (a == 'go-sheets') { tab = 'Ajustes'; ab.gs = true; draw(); return; }
   if (a == 'go-add-credit') {
-    tab = 'Tarjetas';
-    showAddCardForm = true;
-    addDraft.kind = 'credit';
-    selectedItem = '';
-    accMsg = '';
-    delCardConfirm = -1;
-    draw();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    tab = 'Tarjetas'; showAddCardForm = true; addDraft.kind = 'credit';
+    selectedItem = ''; accMsg = ''; delCardConfirm = -1;
+    draw(); window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
   if (a == 'toggle-manual') { showManualForm = !showManualForm; draw(); return; }
@@ -1548,9 +2018,7 @@ document.addEventListener('click', e => {
   if (a == 'pick-item') {
     selectedItem = (selectedItem === j) ? '' : j;
     if (selectedItem.startsWith('card:')) S.i = +selectedItem.slice(5);
-    delAccConfirm = '';
-    delCardConfirm = -1;
-    accMsg = '';
+    delAccConfirm = ''; delCardConfirm = -1; accMsg = '';
     draw();
     if (selectedItem) {
       setTimeout(() => document.querySelector('.inline-editor')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 40);
@@ -1563,9 +2031,7 @@ document.addEventListener('click', e => {
   if (a == 'del-acc') {
     if (delAccConfirm !== j) { delAccConfirm = j; return draw(); }
     S.accounts = S.accounts.filter(x => x.id !== j);
-    selectedItem = '';
-    delAccConfirm = '';
-    accMsg = '';
+    selectedItem = ''; delAccConfirm = ''; accMsg = '';
     save(); return draw();
   }
   if (a == 'del-card') {
@@ -1573,18 +2039,14 @@ document.addEventListener('click', e => {
     if (delCardConfirm !== idx) { delCardConfirm = idx; return draw(); }
     S.cards.splice(idx, 1);
     S.i = S.cards.length ? Math.min(S.i, S.cards.length - 1) : 0;
-    selectedItem = '';
-    delCardConfirm = -1;
-    sim = null;
+    selectedItem = ''; delCardConfirm = -1; sim = null; openQPay = -1;
     save(); return draw();
   }
-  if (a == 'tab') { tab = j; borrar = 0; resetAuthConfirm = 0; delAccConfirm = ''; delCardConfirm = -1; accMsg = ''; }
-  if (a == 'add') { if (!c || !sim) return; c.compras.push(sim); sim = null; ab.com = true; }
-  if (a == 'del') { if (!c) return; c.compras.splice(j, 1); }
-  if (a == 'dp') { if (!c) return; c.pagos.splice(j, 1); }
-  if (a == 'pay') { if (!c) return; const m = +$('pm').value; if (!(m > 0)) return; c.pagos.push({ monto: m, fecha: $('pf').value || hoy }); }
-  if (a == 'meses') meses = +j;
-  if (a == 'clr') { if (!c) return; if (borrar) { c.compras = []; c.pagos = []; borrar = 0; } else borrar = 1; }
+  if (a == 'tab') { tab = j; borrar = 0; resetAuthConfirm = 0; delAccConfirm = ''; delCardConfirm = -1; accMsg = ''; payMsg = ''; openQPay = -1; }
+  if (a == 'add') { if (!c || !sim) return; c.compras.push(sim); sim = null; payMsg = ''; ab.com = true; }
+  if (a == 'del') { if (!c) return; c.compras.splice(j, 1); openQPay = -1; }
+  if (a == 'dp') { if (!c) return; c.pagos.splice(j, 1); openQPay = -1; }
+  if (a == 'clr') { if (!c) return; if (borrar) { c.compras = []; c.pagos = []; borrar = 0; openQPay = -1; } else borrar = 1; }
   save();
   draw();
 });
@@ -1592,16 +2054,16 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => {
   if (!unlocked) return;
   const t = e.target;
+  if (t.id === 'pm' || t.id === 'pf') { updatePayPreview(); return; }
   if (t.id === 'na_name') { addDraft.name = t.value; return; }
   if (t.id === 'na_bal') { addDraft.balance = t.value; return; }
   if (t.id === 'na_link') { addDraft.linkTo = t.value; return; }
   if (t.id === 'na_linea') { addDraft.linea = t.value; return; }
   if (t.id === 'na_corte') { addDraft.corte = t.value; return; }
   if (t.id === 'na_pago') { addDraft.pago = t.value; return; }
-  if (tab != 'Cuotas' || !S.cards.length || !['monto', 'tipo', 'n', 'fecha', 'nom', 'com', 'proc'].includes(t.id)) return;
+  if (tab != 'Cuotas' || !S.cards.length || !['monto', 'tipo', 'n', 'nom', 'com', 'proc'].includes(t.id)) return;
   if (t.id == 'n') sync();
-  if (t.id == 'fecha') { if (t.value > '2000' && t.value < '2100') { sim = read(); initFlow(); } }
-  else upd();
+  upd();
 });
 
 document.addEventListener('toggle', e => { const k = e.target.dataset.k; if (k) ab[k] = e.target.open; }, true);
@@ -1612,7 +2074,8 @@ document.addEventListener('change', e => {
     AUTH.autoLock = Number(t.value); saveAuth(); secMsg = 'Preferencia de bloqueo guardada.'; return draw();
   }
   if (!unlocked) return;
-  if (t.id == 'sel') { S.i = +t.value; sim = null; }
+  if (t.id === 'pf') { updatePayPreview(); return; }
+  if (t.id == 'sel') { S.i = +t.value; sim = null; openQPay = -1; calOff = 0; calDaySel = ''; payMsg = ''; }
   else if (t.id.startsWith('c_')) {
     const k = t.id.slice(2), c = C();
     if (!c) return;
@@ -1789,7 +2252,7 @@ function gsClick(button) {
   const monto = toAmount(mv.monto), fecha = field('fecha') || toDate(mv.fecha), nom = field('nom') || 'Movimiento';
   const accId = field('acc') || S.accounts[0].id;
   if (action !== 'gs-no' && !(monto > 0)) { gsMsg = 'Ese movimiento no tiene un monto válido.'; return draw(); }
-  if (action === 'gs-pago' && C()) C().pagos.push({ monto, fecha, ref: id });
+  if (action === 'gs-pago' && C()) C().pagos.push({ monto, fecha, note: nom, ref: id });
   if (action === 'gs-compra' && C()) { const n = +field('n') || 1; C().compras.push({ nom, monto, fecha, tipo: n > 1 ? 'sin' : 'una', n, com: detectChannel(mv), proc: '', ref: id }); }
   if (action === 'gs-yape') {
     S.yape.push({ id, accId, channel: detectChannel(mv), origen: mv.origen, nom, monto, fecha, dir: isIncome(mv) ? 'in' : 'out' });
@@ -1963,6 +2426,29 @@ async function authClick(btn) {
   }
 }
 
+/* ===== Helper para registrar pago a tarjeta (y descontar de cuenta opcional) ===== */
+function recordCardPayment(monto, fecha, accId, note) {
+  const c = C();
+  if (!c || !(monto > 0)) return false;
+  c.pagos.push({ monto, fecha: fecha || hoy, note: note || 'Pago a tarjeta' });
+  if (accId) {
+    const acc = S.accounts.find(a => a.id === accId);
+    if (acc) {
+      S.yape.push({
+        id: 'cpay_' + Date.now(),
+        accId: acc.id,
+        channel: acc.bank,
+        origen: 'Pago tarjeta',
+        nom: 'Pago ' + c.nom + (note ? ' · ' + note : ''),
+        monto,
+        fecha: fecha || hoy,
+        dir: 'out'
+      });
+    }
+  }
+  return true;
+}
+
 /* ===== Formularios ===== */
 document.addEventListener('submit', async e => {
   const id = e.target.id;
@@ -1987,6 +2473,27 @@ document.addEventListener('submit', async e => {
     if (hash === AUTH.hash) unlockApp();
     else { authMsg = 'Usuario o contraseña incorrectos.'; authMsgOk = false; renderAuthGate(true); }
     return;
+  }
+  if (id === 'card-pay-form') {
+    e.preventDefault();
+    const monto = parseNum($('pm').value);
+    const fecha = $('pf').value || hoy;
+    const accId = $('pacc')?.value || '';
+    if (!recordCardPayment(monto, fecha, accId, 'Abono a tarjeta')) return;
+    openQPay = -1;
+    payMsg = `✓ Abono de ${M(monto)} registrado y descontado de tu deuda.`;
+    save(); draw(); return;
+  }
+  if (id === 'qpay-form') {
+    e.preventDefault();
+    const monto = parseNum($('qp_monto').value);
+    const fecha = $('qp_fecha').value || hoy;
+    const accId = $('qp_acc')?.value || '';
+    const note = e.target.dataset.nom || 'Abono cuota';
+    if (!recordCardPayment(monto, fecha, accId, note)) return;
+    openQPay = -1;
+    payMsg = `✓ Abono de ${M(monto)} aplicado (${note}).`;
+    save(); draw(); return;
   }
   if (id === 'manual-mov-form') {
     e.preventDefault();
